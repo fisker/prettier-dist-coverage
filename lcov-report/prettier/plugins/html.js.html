@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/10574</span>
+                <span class='fraction'>0/10597</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/10574</span>
+                <span class='fraction'>0/10597</span>
             </div>
         
             
@@ -10636,7 +10636,53 @@
 <a name='L10571'></a><a href='#L10571'>10571</a>
 <a name='L10572'></a><a href='#L10572'>10572</a>
 <a name='L10573'></a><a href='#L10573'>10573</a>
-<a name='L10574'></a><a href='#L10574'>10574</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<a name='L10574'></a><a href='#L10574'>10574</a>
+<a name='L10575'></a><a href='#L10575'>10575</a>
+<a name='L10576'></a><a href='#L10576'>10576</a>
+<a name='L10577'></a><a href='#L10577'>10577</a>
+<a name='L10578'></a><a href='#L10578'>10578</a>
+<a name='L10579'></a><a href='#L10579'>10579</a>
+<a name='L10580'></a><a href='#L10580'>10580</a>
+<a name='L10581'></a><a href='#L10581'>10581</a>
+<a name='L10582'></a><a href='#L10582'>10582</a>
+<a name='L10583'></a><a href='#L10583'>10583</a>
+<a name='L10584'></a><a href='#L10584'>10584</a>
+<a name='L10585'></a><a href='#L10585'>10585</a>
+<a name='L10586'></a><a href='#L10586'>10586</a>
+<a name='L10587'></a><a href='#L10587'>10587</a>
+<a name='L10588'></a><a href='#L10588'>10588</a>
+<a name='L10589'></a><a href='#L10589'>10589</a>
+<a name='L10590'></a><a href='#L10590'>10590</a>
+<a name='L10591'></a><a href='#L10591'>10591</a>
+<a name='L10592'></a><a href='#L10592'>10592</a>
+<a name='L10593'></a><a href='#L10593'>10593</a>
+<a name='L10594'></a><a href='#L10594'>10594</a>
+<a name='L10595'></a><a href='#L10595'>10595</a>
+<a name='L10596'></a><a href='#L10596'>10596</a>
+<a name='L10597'></a><a href='#L10597'>10597</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -22154,6 +22200,24 @@
 <span class="cstat-no" title="statement not covered" >    "textarea": "pre-wrap"</span>
 <span class="cstat-no" title="statement not covered" >  };</span>
 <span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >  // src/language-html/utilities/is-script-data-block.js</span>
+<span class="cstat-no" title="statement not covered" >  var indentationInsensitiveScriptTypes = /* @__PURE__ */ new Set([</span>
+<span class="cstat-no" title="statement not covered" >    "module",</span>
+<span class="cstat-no" title="statement not covered" >    "importmap",</span>
+<span class="cstat-no" title="statement not covered" >    "speculationrules",</span>
+<span class="cstat-no" title="statement not covered" >    // ["Legacy JavaScript MIME types"](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types#textjavascript)</span>
+<span class="cstat-no" title="statement not covered" >    // and MIME types with charset were intentionally left off the list</span>
+<span class="cstat-no" title="statement not covered" >    // since there is no reason to use them, and they still work without extra indentation.</span>
+<span class="cstat-no" title="statement not covered" >    "text/javascript"</span>
+<span class="cstat-no" title="statement not covered" >  ]);</span>
+<span class="cstat-no" title="statement not covered" >  function isScriptDataBlock(node) {</span>
+<span class="cstat-no" title="statement not covered" >    if (!(node.kind === "element" &amp;&amp; node.fullName === "script")) {</span>
+<span class="cstat-no" title="statement not covered" >      return false;</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
+<span class="cstat-no" title="statement not covered" >    const { type } = node.attrMap;</span>
+<span class="cstat-no" title="statement not covered" >    return Boolean(type) &amp;&amp; !indentationInsensitiveScriptTypes.has(type);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >  // src/language-html/utilities/is-unknown-namespace.js</span>
 <span class="cstat-no" title="statement not covered" >  function isUnknownNamespace(node) {</span>
 <span class="cstat-no" title="statement not covered" >    return node.kind === "element" &amp;&amp; !node.hasExplicitNamespace &amp;&amp; !["html", "svg"].includes(node.namespace);</span>
@@ -22165,6 +22229,21 @@
 <span class="cstat-no" title="statement not covered" >  var angularNonBindableCache = /* @__PURE__ */ new WeakMap();</span>
 <span class="cstat-no" title="statement not covered" >  var hasOrInNgNonBindableInternal = (node) =&gt; Boolean(node) &amp;&amp; getOrInsertComputed(angularNonBindableCache, node, (node2) =&gt; isElementWithNgNonBindable(node2) || hasOrInNgNonBindableInternal(node2.parent));</span>
 <span class="cstat-no" title="statement not covered" >  var hasOrInNgNonBindable = (node, options2) =&gt; options2.parser === "angular" &amp;&amp; hasOrInNgNonBindableInternal(node);</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >  // src/language-html/utilities/vue-sfc.js</span>
+<span class="cstat-no" title="statement not covered" >  var vueRootElementsSet = /* @__PURE__ */ new Set(["template", "style", "script"]);</span>
+<span class="cstat-no" title="statement not covered" >  function isVueCustomBlock(node, options2) {</span>
+<span class="cstat-no" title="statement not covered" >    return isVueSfcBlock(node, options2) &amp;&amp; !vueRootElementsSet.has(node.fullName);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  function isVueNonHtmlBlock(node, options2) {</span>
+<span class="cstat-no" title="statement not covered" >    return isVueSfcBlock(node, options2) &amp;&amp; (isVueCustomBlock(node, options2) || node.attrMap.lang &amp;&amp; node.attrMap.lang !== "html");</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  function isVueSfcBlock(node, options2) {</span>
+<span class="cstat-no" title="statement not covered" >    return options2.parser === "vue" &amp;&amp; node.kind === "element" &amp;&amp; node.parent.kind === "root" &amp;&amp; node.fullName.toLowerCase() !== "html";</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  function isVueScriptTag(node, options2) {</span>
+<span class="cstat-no" title="statement not covered" >    return isVueSfcBlock(node, options2) &amp;&amp; node.name === "script";</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >  // src/language-html/utilities/index.js</span>
 <span class="cstat-no" title="statement not covered" >  var htmlTrimLeadingBlankLines = (string) =&gt; method_replace_all_default(</span>
@@ -22204,6 +22283,9 @@
 <span class="cstat-no" title="statement not covered" >    if (isVueNonHtmlBlock(node, options2) &amp;&amp; !isScriptLikeTag(node, options2) &amp;&amp; node.kind !== "interpolation") {</span>
 <span class="cstat-no" title="statement not covered" >      return true;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
+<span class="cstat-no" title="statement not covered" >    if (isScriptDataBlock(node)) {</span>
+<span class="cstat-no" title="statement not covered" >      return true;</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    return false;</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >  function hasPrettierIgnore(node) {</span>
@@ -22240,7 +22322,7 @@
 <span class="cstat-no" title="statement not covered" >    return isScriptLikeTag(node, options2) || node.kind === "interpolation" || isIndentationSensitiveNode(node);</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >  function isIndentationSensitiveNode(node) {</span>
-<span class="cstat-no" title="statement not covered" >    return getNodeCssStyleWhiteSpace(node).startsWith("pre");</span>
+<span class="cstat-no" title="statement not covered" >    return isPreLikeNode(node) || isScriptDataBlock(node);</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >  function isLeadingSpaceSensitiveNode(node, options2) {</span>
 <span class="cstat-no" title="statement not covered" >    const isLeadingSpaceSensitive = _isLeadingSpaceSensitiveNode();</span>
@@ -22371,8 +22453,8 @@
 <span class="cstat-no" title="statement not covered" >    const {</span>
 <span class="cstat-no" title="statement not covered" >      type,</span>
 <span class="cstat-no" title="statement not covered" >      lang</span>
-<span class="cstat-no" title="statement not covered" >    } = node.attrMap;</span>
-<span class="cstat-no" title="statement not covered" >    if (!lang &amp;&amp; !type) {</span>
+<span class="cstat-no" title="statement not covered" >    } = attrMap;</span>
+<span class="cstat-no" title="statement not covered" >    if (!lang &amp;&amp; type === void 0) {</span>
 <span class="cstat-no" title="statement not covered" >      return "babel";</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    return infer_parser_default(options2, {</span>
@@ -22498,16 +22580,6 @@
 <span class="cstat-no" title="statement not covered" >  function getUnescapedAttributeValue(node) {</span>
 <span class="cstat-no" title="statement not covered" >    return unescapeQuoteEntities(node.value);</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  var vueRootElementsSet = /* @__PURE__ */ new Set(["template", "style", "script"]);</span>
-<span class="cstat-no" title="statement not covered" >  function isVueCustomBlock(node, options2) {</span>
-<span class="cstat-no" title="statement not covered" >    return isVueSfcBlock(node, options2) &amp;&amp; !vueRootElementsSet.has(node.fullName);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  function isVueSfcBlock(node, options2) {</span>
-<span class="cstat-no" title="statement not covered" >    return options2.parser === "vue" &amp;&amp; node.kind === "element" &amp;&amp; node.parent.kind === "root" &amp;&amp; node.fullName.toLowerCase() !== "html";</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  function isVueNonHtmlBlock(node, options2) {</span>
-<span class="cstat-no" title="statement not covered" >    return isVueSfcBlock(node, options2) &amp;&amp; (isVueCustomBlock(node, options2) || node.attrMap.lang &amp;&amp; node.attrMap.lang !== "html");</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >  function isVueSlotAttribute(attribute) {</span>
 <span class="cstat-no" title="statement not covered" >    const attributeName = attribute.fullName;</span>
 <span class="cstat-no" title="statement not covered" >    return attributeName.charAt(0) === "#" || attributeName === "slot-scope" || attributeName === "v-slot" || attributeName.startsWith("v-slot:");</span>
@@ -22524,9 +22596,6 @@
 <span class="cstat-no" title="statement not covered" >      tagName === "script" &amp;&amp; attributeName === "setup" || // https://github.com/vuejs/rfcs/blob/sfc-improvements/active-rfcs/0000-sfc-style-variables.md</span>
 <span class="cstat-no" title="statement not covered" >      tagName === "style" &amp;&amp; attributeName === "vars"</span>
 <span class="cstat-no" title="statement not covered" >    );</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  function isVueScriptTag(node, options2) {</span>
-<span class="cstat-no" title="statement not covered" >    return isVueSfcBlock(node, options2) &amp;&amp; node.name === "script";</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >  function isAttributeValueQuoted(node) {</span>
 <span class="cstat-no" title="statement not covered" >    const {</span>
@@ -31789,7 +31858,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-30T00:34:38.012Z
+                at 2026-12-01T00:43:50.914Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
