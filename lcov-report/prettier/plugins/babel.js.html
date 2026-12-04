@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/16565</span>
+                <span class='fraction'>0/16549</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/16565</span>
+                <span class='fraction'>0/16549</span>
             </div>
         
             
@@ -16611,39 +16611,7 @@
 <a name='L16546'></a><a href='#L16546'>16546</a>
 <a name='L16547'></a><a href='#L16547'>16547</a>
 <a name='L16548'></a><a href='#L16548'>16548</a>
-<a name='L16549'></a><a href='#L16549'>16549</a>
-<a name='L16550'></a><a href='#L16550'>16550</a>
-<a name='L16551'></a><a href='#L16551'>16551</a>
-<a name='L16552'></a><a href='#L16552'>16552</a>
-<a name='L16553'></a><a href='#L16553'>16553</a>
-<a name='L16554'></a><a href='#L16554'>16554</a>
-<a name='L16555'></a><a href='#L16555'>16555</a>
-<a name='L16556'></a><a href='#L16556'>16556</a>
-<a name='L16557'></a><a href='#L16557'>16557</a>
-<a name='L16558'></a><a href='#L16558'>16558</a>
-<a name='L16559'></a><a href='#L16559'>16559</a>
-<a name='L16560'></a><a href='#L16560'>16560</a>
-<a name='L16561'></a><a href='#L16561'>16561</a>
-<a name='L16562'></a><a href='#L16562'>16562</a>
-<a name='L16563'></a><a href='#L16563'>16563</a>
-<a name='L16564'></a><a href='#L16564'>16564</a>
-<a name='L16565'></a><a href='#L16565'>16565</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<a name='L16549'></a><a href='#L16549'>16549</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -33751,17 +33719,6 @@
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    return options;</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  function toESTreeLocation(node) {</span>
-<span class="cstat-no" title="statement not covered" >    if (node.loc) {</span>
-<span class="cstat-no" title="statement not covered" >      const {</span>
-<span class="cstat-no" title="statement not covered" >        start,</span>
-<span class="cstat-no" title="statement not covered" >        end</span>
-<span class="cstat-no" title="statement not covered" >      } = node.loc;</span>
-<span class="cstat-no" title="statement not covered" >      node.loc.start = new Position(start.line, start.column);</span>
-<span class="cstat-no" title="statement not covered" >      node.loc.end = new Position(end.line, end.column);</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    return node;</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >  var estree = (superClass) =&gt; class ESTreeParserMixin extends superClass {</span>
 <span class="cstat-no" title="statement not covered" >    createPosition(loc) {</span>
 <span class="cstat-no" title="statement not covered" >      return new Position(loc.line, loc.column);</span>
@@ -33769,9 +33726,17 @@
 <span class="cstat-no" title="statement not covered" >    parse() {</span>
 <span class="cstat-no" title="statement not covered" >      const file = super.parse();</span>
 <span class="cstat-no" title="statement not covered" >      if (this.optionFlags &amp; 512) {</span>
-<span class="cstat-no" title="statement not covered" >        file.tokens = file.tokens.map(toESTreeLocation);</span>
+<span class="cstat-no" title="statement not covered" >        file.tokens = file.tokens.map(function(token) {</span>
+<span class="cstat-no" title="statement not covered" >          const {</span>
+<span class="cstat-no" title="statement not covered" >            start,</span>
+<span class="cstat-no" title="statement not covered" >            end</span>
+<span class="cstat-no" title="statement not covered" >          } = token.loc;</span>
+<span class="cstat-no" title="statement not covered" >          token.loc.start = new Position(start.line, start.column);</span>
+<span class="cstat-no" title="statement not covered" >          token.loc.end = new Position(end.line, end.column);</span>
+<span class="cstat-no" title="statement not covered" >          return token;</span>
+<span class="cstat-no" title="statement not covered" >        });</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      return toESTreeLocation(file);</span>
+<span class="cstat-no" title="statement not covered" >      return file;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    parseRegExpLiteral({</span>
 <span class="cstat-no" title="statement not covered" >      pattern,</span>
@@ -33870,11 +33835,12 @@
 <span class="cstat-no" title="statement not covered" >    isValidDirective(stmt) {</span>
 <span class="cstat-no" title="statement not covered" >      return stmt.type === "ExpressionStatement" &amp;&amp; stmt.expression.type === "Literal" &amp;&amp; typeof stmt.expression.value === "string" &amp;&amp; !stmt.expression.extra?.parenthesized;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    parseBlockBody(node, allowDirectives, topLevel, end, afterBlockParse) {</span>
-<span class="cstat-no" title="statement not covered" >      super.parseBlockBody(node, allowDirectives, topLevel, end, afterBlockParse);</span>
+<span class="cstat-no" title="statement not covered" >    parseBlockBody(node, allowDirectives, topLevel, end) {</span>
+<span class="cstat-no" title="statement not covered" >      const hasStrictModeDirective = super.parseBlockBody(node, allowDirectives, topLevel, end);</span>
 <span class="cstat-no" title="statement not covered" >      const directiveStatements = node.directives.map((d) =&gt; this.directiveToStmt(d));</span>
 <span class="cstat-no" title="statement not covered" >      node.body = directiveStatements.concat(node.body);</span>
 <span class="cstat-no" title="statement not covered" >      delete node.directives;</span>
+<span class="cstat-no" title="statement not covered" >      return hasStrictModeDirective;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    parsePrivateName() {</span>
 <span class="cstat-no" title="statement not covered" >      const node = super.parsePrivateName();</span>
@@ -34105,24 +34071,10 @@
 <span class="cstat-no" title="statement not covered" >      }</span>
 <span class="cstat-no" title="statement not covered" >      return super.cloneStringLiteral(node);</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    finishNodeAt(node, type, endLoc) {</span>
-<span class="cstat-no" title="statement not covered" >      return toESTreeLocation(super.finishNodeAt(node, type, endLoc));</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    finishNodeAtNode(node, type, endNode) {</span>
-<span class="cstat-no" title="statement not covered" >      return toESTreeLocation(super.finishNodeAtNode(node, type, endNode));</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    finishNode(node, type) {</span>
 <span class="cstat-no" title="statement not covered" >      const result = super.finishNode(node, type);</span>
 <span class="cstat-no" title="statement not covered" >      this.fillOptionalPropertiesForTSESLint(result);</span>
 <span class="cstat-no" title="statement not covered" >      return result;</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    resetStartLocation(node, startLoc) {</span>
-<span class="cstat-no" title="statement not covered" >      super.resetStartLocation(node, startLoc);</span>
-<span class="cstat-no" title="statement not covered" >      toESTreeLocation(node);</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    resetEndLocation(node, endLoc = this.state.lastTokEndLoc) {</span>
-<span class="cstat-no" title="statement not covered" >      super.resetEndLocation(node, endLoc);</span>
-<span class="cstat-no" title="statement not covered" >      toESTreeLocation(node);</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >  };</span>
 <span class="cstat-no" title="statement not covered" >  var beforeExpr = true;</span>
@@ -37785,49 +37737,22 @@
 <span class="cstat-no" title="statement not covered" >      const scopeStack = this.scopeStack;</span>
 <span class="cstat-no" title="statement not covered" >      return scopeStack.length &gt;= 2 &amp;&amp; scopeStack[scopeStack.length - 1].flags === 0 &amp;&amp; (scopeStack[scopeStack.length - 2].flags &amp; 2048) &gt; 0;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    importsStack = [];</span>
 <span class="cstat-no" title="statement not covered" >    createScope(flags) {</span>
-<span class="cstat-no" title="statement not covered" >      this.importsStack.push(/* @__PURE__ */ new Set());</span>
 <span class="cstat-no" title="statement not covered" >      return new TypeScriptScope(flags);</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    enter(flags) {</span>
-<span class="cstat-no" title="statement not covered" >      if (flags &amp; (1024 | 2048)) {</span>
-<span class="cstat-no" title="statement not covered" >        this.importsStack.push(/* @__PURE__ */ new Set());</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      super.enter(flags);</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    exit() {</span>
-<span class="cstat-no" title="statement not covered" >      const flags = super.exit();</span>
-<span class="cstat-no" title="statement not covered" >      if (flags &amp; (1024 | 2048)) {</span>
-<span class="cstat-no" title="statement not covered" >        this.importsStack.pop();</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      return flags;</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    hasImport(name, allowShadow) {</span>
-<span class="cstat-no" title="statement not covered" >      const len = this.importsStack.length;</span>
-<span class="cstat-no" title="statement not covered" >      if (this.importsStack[len - 1].has(name)) {</span>
-<span class="cstat-no" title="statement not covered" >        return true;</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      if (!allowShadow &amp;&amp; len &gt; 1) {</span>
-<span class="cstat-no" title="statement not covered" >        for (let i = 0; i &lt; len - 1; i++) {</span>
-<span class="cstat-no" title="statement not covered" >          if (this.importsStack[i].has(name)) return true;</span>
-<span class="cstat-no" title="statement not covered" >        }</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      return false;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    declareName(name, bindingType, loc) {</span>
 <span class="cstat-no" title="statement not covered" >      const scope = this.currentScope();</span>
+<span class="cstat-no" title="statement not covered" >      let type = scope.tsNames.get(name) || 0;</span>
 <span class="cstat-no" title="statement not covered" >      if (bindingType &amp; 4096) {</span>
-<span class="cstat-no" title="statement not covered" >        if (this.hasImport(name, true)) {</span>
+<span class="cstat-no" title="statement not covered" >        if (type &amp; 32) {</span>
 <span class="cstat-no" title="statement not covered" >          this.parser.raise(Errors.VarRedeclaration, loc, {</span>
 <span class="cstat-no" title="statement not covered" >            identifierName: name</span>
 <span class="cstat-no" title="statement not covered" >          });</span>
 <span class="cstat-no" title="statement not covered" >        }</span>
-<span class="cstat-no" title="statement not covered" >        this.importsStack[this.importsStack.length - 1].add(name);</span>
+<span class="cstat-no" title="statement not covered" >        scope.tsNames.set(name, type | 32);</span>
 <span class="cstat-no" title="statement not covered" >        this.maybeExportDefined(scope, name);</span>
 <span class="cstat-no" title="statement not covered" >        return;</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      let type = scope.tsNames.get(name) || 0;</span>
 <span class="cstat-no" title="statement not covered" >      if (bindingType &amp; 1024) {</span>
 <span class="cstat-no" title="statement not covered" >        this.maybeExportDefined(scope, name);</span>
 <span class="cstat-no" title="statement not covered" >        scope.tsNames.set(name, type | 16);</span>
@@ -37878,12 +37803,11 @@
 <span class="cstat-no" title="statement not covered" >      const {</span>
 <span class="cstat-no" title="statement not covered" >        name</span>
 <span class="cstat-no" title="statement not covered" >      } = id;</span>
-<span class="cstat-no" title="statement not covered" >      if (this.hasImport(name)) return;</span>
 <span class="cstat-no" title="statement not covered" >      const len = this.scopeStack.length;</span>
 <span class="cstat-no" title="statement not covered" >      for (let i = len - 1; i &gt;= 0; i--) {</span>
 <span class="cstat-no" title="statement not covered" >        const scope = this.scopeStack[i];</span>
 <span class="cstat-no" title="statement not covered" >        const type = scope.tsNames.get(name);</span>
-<span class="cstat-no" title="statement not covered" >        if ((type &amp; 1) &gt; 0 || (type &amp; 16) &gt; 0) {</span>
+<span class="cstat-no" title="statement not covered" >        if (type &amp; (1 | 16 | 32)) {</span>
 <span class="cstat-no" title="statement not covered" >          return;</span>
 <span class="cstat-no" title="statement not covered" >        }</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
@@ -39863,6 +39787,9 @@
 <span class="cstat-no" title="statement not covered" >    get hasAwait() {</span>
 <span class="cstat-no" title="statement not covered" >      return (this.currentFlags() &amp; 2) &gt; 0;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
+<span class="cstat-no" title="statement not covered" >    get allowsTopLevelAwait() {</span>
+<span class="cstat-no" title="statement not covered" >      return (this.currentFlags() &amp; 32) &gt; 0;</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    get hasYield() {</span>
 <span class="cstat-no" title="statement not covered" >      return (this.currentFlags() &amp; 1) &gt; 0;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
@@ -40095,7 +40022,7 @@
 <span class="cstat-no" title="statement not covered" >    enterInitialScopes() {</span>
 <span class="cstat-no" title="statement not covered" >      let paramFlags = 0;</span>
 <span class="cstat-no" title="statement not covered" >      if (this.inModule || this.optionFlags &amp; 1) {</span>
-<span class="cstat-no" title="statement not covered" >        paramFlags |= 2;</span>
+<span class="cstat-no" title="statement not covered" >        paramFlags |= 2 | 32;</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
 <span class="cstat-no" title="statement not covered" >      if (this.optionFlags &amp; 32) {</span>
 <span class="cstat-no" title="statement not covered" >        paramFlags |= 1;</span>
@@ -42057,7 +41984,11 @@
 <span class="cstat-no" title="statement not covered" >        const oldLabels = this.state.labels;</span>
 <span class="cstat-no" title="statement not covered" >        this.state.labels = [];</span>
 <span class="cstat-no" title="statement not covered" >        this.prodParam.enter(this.prodParam.currentFlags() | 4);</span>
-<span class="cstat-no" title="statement not covered" >        node.body = this.parseBlock(true, false, (hasStrictModeDirective) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >        if (this.match(2)) {</span>
+<span class="cstat-no" title="statement not covered" >          const body = this.startNode();</span>
+<span class="cstat-no" title="statement not covered" >          this.state.strictErrors.clear();</span>
+<span class="cstat-no" title="statement not covered" >          this.next();</span>
+<span class="cstat-no" title="statement not covered" >          const hasStrictModeDirective = this.parseBlockBody(body, true, false, 4);</span>
 <span class="cstat-no" title="statement not covered" >          const nonSimple = !this.isSimpleParamList(node.params);</span>
 <span class="cstat-no" title="statement not covered" >          if (hasStrictModeDirective &amp;&amp; nonSimple) {</span>
 <span class="cstat-no" title="statement not covered" >            this.raise(Errors.IllegalLanguageModeDirective, (node.kind === "method" || node.kind === "constructor") &amp;&amp; !!node.key ? this.optionFlags &amp; 256 ? node.key.loc.end : node.key : node);</span>
@@ -42067,7 +41998,14 @@
 <span class="cstat-no" title="statement not covered" >          if (node.id) {</span>
 <span class="cstat-no" title="statement not covered" >            this.checkStrictBindReservedWord(node.id, 65, strictModeChanged);</span>
 <span class="cstat-no" title="statement not covered" >          }</span>
-<span class="cstat-no" title="statement not covered" >        });</span>
+<span class="cstat-no" title="statement not covered" >          if (!oldStrict) {</span>
+<span class="cstat-no" title="statement not covered" >            this.setStrict(false);</span>
+<span class="cstat-no" title="statement not covered" >          }</span>
+<span class="cstat-no" title="statement not covered" >          this.next();</span>
+<span class="cstat-no" title="statement not covered" >          node.body = this.finishNode(body, "BlockStatement");</span>
+<span class="cstat-no" title="statement not covered" >        } else {</span>
+<span class="cstat-no" title="statement not covered" >          node.body = this.parseBlock(false);</span>
+<span class="cstat-no" title="statement not covered" >        }</span>
 <span class="cstat-no" title="statement not covered" >        this.prodParam.exit();</span>
 <span class="cstat-no" title="statement not covered" >        this.state.labels = oldLabels;</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
@@ -42220,10 +42158,13 @@
 <span class="cstat-no" title="statement not covered" >        }</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    recordAwaitIfAllowed() {</span>
+<span class="cstat-no" title="statement not covered" >    recordAwaitIfAllowed(unambiguous = false) {</span>
 <span class="cstat-no" title="statement not covered" >      const isAwaitAllowed = this.prodParam.hasAwait;</span>
-<span class="cstat-no" title="statement not covered" >      if (isAwaitAllowed &amp;&amp; !this.scope.inFunction) {</span>
+<span class="cstat-no" title="statement not covered" >      if (isAwaitAllowed &amp;&amp; this.prodParam.allowsTopLevelAwait) {</span>
 <span class="cstat-no" title="statement not covered" >        this.state.hasTopLevelAwait = true;</span>
+<span class="cstat-no" title="statement not covered" >        if (unambiguous &amp;&amp; !(this.optionFlags &amp; 1)) {</span>
+<span class="cstat-no" title="statement not covered" >          this.sawUnambiguousESM = true;</span>
+<span class="cstat-no" title="statement not covered" >        }</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
 <span class="cstat-no" title="statement not covered" >      return isAwaitAllowed;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
@@ -42234,7 +42175,7 @@
 <span class="cstat-no" title="statement not covered" >      if (this.eat(51)) {</span>
 <span class="cstat-no" title="statement not covered" >        this.raise(Errors.ObsoleteAwaitStar, startLoc);</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      if (!this.scope.inFunction &amp;&amp; !(this.optionFlags &amp; 1)) {</span>
+<span class="cstat-no" title="statement not covered" >      if (this.prodParam.allowsTopLevelAwait &amp;&amp; !(this.optionFlags &amp; 1)) {</span>
 <span class="cstat-no" title="statement not covered" >        if (this.isAmbiguousPrefixOrIdentifier()) {</span>
 <span class="cstat-no" title="statement not covered" >          this.ambiguousScriptDifferentAst = true;</span>
 <span class="cstat-no" title="statement not covered" >        } else {</span>
@@ -42369,9 +42310,11 @@
 <span class="cstat-no" title="statement not covered" >      this.next();</span>
 <span class="cstat-no" title="statement not covered" >      const revertScopes = this.initializeScopes(true);</span>
 <span class="cstat-no" title="statement not covered" >      this.enterInitialScopes();</span>
+<span class="cstat-no" title="statement not covered" >      const outerSawUnambiguousESM = this.sawUnambiguousESM;</span>
 <span class="cstat-no" title="statement not covered" >      try {</span>
 <span class="cstat-no" title="statement not covered" >        node.body = this.parseProgram(program, 4, "module");</span>
 <span class="cstat-no" title="statement not covered" >      } finally {</span>
+<span class="cstat-no" title="statement not covered" >        this.sawUnambiguousESM = outerSawUnambiguousESM;</span>
 <span class="cstat-no" title="statement not covered" >        revertScopes();</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
 <span class="cstat-no" title="statement not covered" >      return this.finishNode(node, "ModuleExpression");</span>
@@ -42430,7 +42373,12 @@
 <span class="cstat-no" title="statement not covered" >    parseProgram(program, end, sourceType) {</span>
 <span class="cstat-no" title="statement not covered" >      program.sourceType = sourceType;</span>
 <span class="cstat-no" title="statement not covered" >      program.interpreter = this.parseInterpreterDirective();</span>
+<span class="cstat-no" title="statement not covered" >      const oldStrict = this.state.strict;</span>
 <span class="cstat-no" title="statement not covered" >      this.parseBlockBody(program, true, true, end);</span>
+<span class="cstat-no" title="statement not covered" >      if (!oldStrict) {</span>
+<span class="cstat-no" title="statement not covered" >        this.setStrict(false);</span>
+<span class="cstat-no" title="statement not covered" >      }</span>
+<span class="cstat-no" title="statement not covered" >      this.next();</span>
 <span class="cstat-no" title="statement not covered" >      if (this.inModule) {</span>
 <span class="cstat-no" title="statement not covered" >        if (!(this.optionFlags &amp; 64) &amp;&amp; this.scope.undefinedExports.size &gt; 0) {</span>
 <span class="cstat-no" title="statement not covered" >          for (const [localName, at2] of Array.from(this.scope.undefinedExports)) {</span>
@@ -42564,8 +42512,12 @@
 <span class="cstat-no" title="statement not covered" >      const nextCh = this.codePointAtPos(next);</span>
 <span class="cstat-no" title="statement not covered" >      return nextCh === 123 || this.chStartsBindingIdentifier(nextCh, next);</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    allowsUsing() {</span>
-<span class="cstat-no" title="statement not covered" >      return (this.scope.inModule || !this.scope.inTopLevel) &amp;&amp; !this.scope.inBareCaseStatement;</span>
+<span class="cstat-no" title="statement not covered" >    recordUsingIfAllowed() {</span>
+<span class="cstat-no" title="statement not covered" >      if (this.scope.inTopLevel) {</span>
+<span class="cstat-no" title="statement not covered" >        this.sawUnambiguousESM = true;</span>
+<span class="cstat-no" title="statement not covered" >        return this.scope.inModule;</span>
+<span class="cstat-no" title="statement not covered" >      }</span>
+<span class="cstat-no" title="statement not covered" >      return !this.scope.inBareCaseStatement;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    parseModuleItem() {</span>
 <span class="cstat-no" title="statement not covered" >      return this.parseStatementLike(1 | 2 | 4 | 8);</span>
@@ -42638,11 +42590,11 @@
 <span class="cstat-no" title="statement not covered" >          return this.parseTryStatement(node);</span>
 <span class="cstat-no" title="statement not covered" >        case 93:</span>
 <span class="cstat-no" title="statement not covered" >          if (this.isAwaitUsing()) {</span>
-<span class="cstat-no" title="statement not covered" >            if (!this.allowsUsing()) {</span>
+<span class="cstat-no" title="statement not covered" >            if (!this.recordUsingIfAllowed()) {</span>
 <span class="cstat-no" title="statement not covered" >              this.raise(Errors.UnexpectedUsingDeclaration, node);</span>
 <span class="cstat-no" title="statement not covered" >            } else if (!allowDeclaration) {</span>
 <span class="cstat-no" title="statement not covered" >              this.raise(Errors.UnexpectedLexicalDeclaration, node);</span>
-<span class="cstat-no" title="statement not covered" >            } else if (!this.recordAwaitIfAllowed()) {</span>
+<span class="cstat-no" title="statement not covered" >            } else if (!this.recordAwaitIfAllowed(true)) {</span>
 <span class="cstat-no" title="statement not covered" >              this.raise(Errors.AwaitUsingNotInAsyncContext, node);</span>
 <span class="cstat-no" title="statement not covered" >            }</span>
 <span class="cstat-no" title="statement not covered" >            this.next();</span>
@@ -42653,7 +42605,7 @@
 <span class="cstat-no" title="statement not covered" >          if (this.state.containsEsc || !this.hasInLineFollowingBindingIdentifierOrBrace()) {</span>
 <span class="cstat-no" title="statement not covered" >            break;</span>
 <span class="cstat-no" title="statement not covered" >          }</span>
-<span class="cstat-no" title="statement not covered" >          if (!this.allowsUsing()) {</span>
+<span class="cstat-no" title="statement not covered" >          if (!this.recordUsingIfAllowed()) {</span>
 <span class="cstat-no" title="statement not covered" >            this.raise(Errors.UnexpectedUsingDeclaration, this.state.startLoc);</span>
 <span class="cstat-no" title="statement not covered" >          } else if (!allowDeclaration) {</span>
 <span class="cstat-no" title="statement not covered" >            this.raise(Errors.UnexpectedLexicalDeclaration, this.state.startLoc);</span>
@@ -42872,7 +42824,7 @@
 <span class="cstat-no" title="statement not covered" >      this.next();</span>
 <span class="cstat-no" title="statement not covered" >      this.state.labels.push(loopLabel);</span>
 <span class="cstat-no" title="statement not covered" >      let awaitAt = null;</span>
-<span class="cstat-no" title="statement not covered" >      if (this.isContextual(93) &amp;&amp; this.recordAwaitIfAllowed()) {</span>
+<span class="cstat-no" title="statement not covered" >      if (this.isContextual(93) &amp;&amp; this.recordAwaitIfAllowed(true)) {</span>
 <span class="cstat-no" title="statement not covered" >        awaitAt = this.state.startLoc;</span>
 <span class="cstat-no" title="statement not covered" >        this.next();</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
@@ -42894,7 +42846,7 @@
 <span class="cstat-no" title="statement not covered" >          let kind;</span>
 <span class="cstat-no" title="statement not covered" >          if (startsWithAwaitUsing) {</span>
 <span class="cstat-no" title="statement not covered" >            kind = "await using";</span>
-<span class="cstat-no" title="statement not covered" >            if (!this.recordAwaitIfAllowed()) {</span>
+<span class="cstat-no" title="statement not covered" >            if (!this.recordAwaitIfAllowed(true)) {</span>
 <span class="cstat-no" title="statement not covered" >              this.raise(Errors.AwaitUsingNotInAsyncContext, this.state.startLoc);</span>
 <span class="cstat-no" title="statement not covered" >            }</span>
 <span class="cstat-no" title="statement not covered" >            this.next();</span>
@@ -43047,7 +42999,7 @@
 <span class="cstat-no" title="statement not covered" >          clause.param = null;</span>
 <span class="cstat-no" title="statement not covered" >          this.scope.enter(0);</span>
 <span class="cstat-no" title="statement not covered" >        }</span>
-<span class="cstat-no" title="statement not covered" >        clause.body = this.parseBlock(false, false);</span>
+<span class="cstat-no" title="statement not covered" >        clause.body = this.parseBlock(false);</span>
 <span class="cstat-no" title="statement not covered" >        this.scope.exit();</span>
 <span class="cstat-no" title="statement not covered" >        node.handler = this.finishNode(clause, "CatchClause");</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
@@ -43118,16 +43070,14 @@
 <span class="cstat-no" title="statement not covered" >      this.semicolon();</span>
 <span class="cstat-no" title="statement not covered" >      return this.finishNode(node, "ExpressionStatement");</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    parseBlock(allowDirectives = false, createNewLexicalScope = true, afterBlockParse) {</span>
+<span class="cstat-no" title="statement not covered" >    parseBlock(createNewLexicalScope = true) {</span>
 <span class="cstat-no" title="statement not covered" >      const node = this.startNode();</span>
-<span class="cstat-no" title="statement not covered" >      if (allowDirectives) {</span>
-<span class="cstat-no" title="statement not covered" >        this.state.strictErrors.clear();</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
 <span class="cstat-no" title="statement not covered" >      this.expect(2);</span>
 <span class="cstat-no" title="statement not covered" >      if (createNewLexicalScope) {</span>
 <span class="cstat-no" title="statement not covered" >        this.scope.enter(0);</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      this.parseBlockBody(node, allowDirectives, false, 4, afterBlockParse);</span>
+<span class="cstat-no" title="statement not covered" >      this.parseBlockBody(node, false, false, 4);</span>
+<span class="cstat-no" title="statement not covered" >      this.next();</span>
 <span class="cstat-no" title="statement not covered" >      if (createNewLexicalScope) {</span>
 <span class="cstat-no" title="statement not covered" >        this.scope.exit();</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
@@ -43136,13 +43086,12 @@
 <span class="cstat-no" title="statement not covered" >    isValidDirective(stmt) {</span>
 <span class="cstat-no" title="statement not covered" >      return stmt.type === "ExpressionStatement" &amp;&amp; stmt.expression.type === "StringLiteral" &amp;&amp; !stmt.expression.extra.parenthesized;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    parseBlockBody(node, allowDirectives, topLevel, end, afterBlockParse) {</span>
+<span class="cstat-no" title="statement not covered" >    parseBlockBody(node, allowDirectives, topLevel, end) {</span>
 <span class="cstat-no" title="statement not covered" >      const body = node.body = [];</span>
 <span class="cstat-no" title="statement not covered" >      const directives = node.directives = [];</span>
-<span class="cstat-no" title="statement not covered" >      this.parseBlockOrModuleBlockBody(body, allowDirectives ? directives : void 0, topLevel, end, afterBlockParse);</span>
+<span class="cstat-no" title="statement not covered" >      return this.parseBlockOrModuleBlockBody(body, allowDirectives ? directives : void 0, topLevel, end);</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    parseBlockOrModuleBlockBody(body, directives, topLevel, end, afterBlockParse) {</span>
-<span class="cstat-no" title="statement not covered" >      const oldStrict = this.state.strict;</span>
+<span class="cstat-no" title="statement not covered" >    parseBlockOrModuleBlockBody(body, directives, topLevel, end) {</span>
 <span class="cstat-no" title="statement not covered" >      let hasStrictModeDirective = false;</span>
 <span class="cstat-no" title="statement not covered" >      let parsedNonDirective = false;</span>
 <span class="cstat-no" title="statement not covered" >      while (!this.match(end)) {</span>
@@ -43162,11 +43111,7 @@
 <span class="cstat-no" title="statement not covered" >        }</span>
 <span class="cstat-no" title="statement not covered" >        body.push(stmt);</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      afterBlockParse?.call(this, hasStrictModeDirective);</span>
-<span class="cstat-no" title="statement not covered" >      if (!oldStrict) {</span>
-<span class="cstat-no" title="statement not covered" >        this.setStrict(false);</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      this.next();</span>
+<span class="cstat-no" title="statement not covered" >      return hasStrictModeDirective;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    parseFor(node, init) {</span>
 <span class="cstat-no" title="statement not covered" >      node.init = init;</span>
@@ -43520,6 +43465,7 @@
 <span class="cstat-no" title="statement not covered" >      this.prodParam.enter(0);</span>
 <span class="cstat-no" title="statement not covered" >      const body = member.body = [];</span>
 <span class="cstat-no" title="statement not covered" >      this.parseBlockOrModuleBlockBody(body, void 0, false, 4);</span>
+<span class="cstat-no" title="statement not covered" >      this.next();</span>
 <span class="cstat-no" title="statement not covered" >      this.prodParam.exit();</span>
 <span class="cstat-no" title="statement not covered" >      this.scope.exit();</span>
 <span class="cstat-no" title="statement not covered" >      this.state.labels = oldLabels;</span>
@@ -45193,7 +45139,12 @@
 <span class="cstat-no" title="statement not covered" >            if (nextToken.type !== 134 &amp;&amp; nextToken.type !== 135) {</span>
 <span class="cstat-no" title="statement not covered" >              this.unexpected();</span>
 <span class="cstat-no" title="statement not covered" >            }</span>
-<span class="cstat-no" title="statement not covered" >            node.literal = this.parseMaybeUnary();</span>
+<span class="cstat-no" title="statement not covered" >            const unary = this.startNode();</span>
+<span class="cstat-no" title="statement not covered" >            this.next();</span>
+<span class="cstat-no" title="statement not covered" >            unary.operator = "-";</span>
+<span class="cstat-no" title="statement not covered" >            unary.prefix = true;</span>
+<span class="cstat-no" title="statement not covered" >            unary.argument = nextToken.type === 134 ? this.parseNumericLiteral(this.state.value) : this.parseBigIntLiteral(this.state.value);</span>
+<span class="cstat-no" title="statement not covered" >            node.literal = this.finishNode(unary, "UnaryExpression");</span>
 <span class="cstat-no" title="statement not covered" >            return this.finishNode(node, "TSLiteralType");</span>
 <span class="cstat-no" title="statement not covered" >          }</span>
 <span class="cstat-no" title="statement not covered" >          break;</span>
@@ -45650,6 +45601,7 @@
 <span class="cstat-no" title="statement not covered" >      }</span>
 <span class="cstat-no" title="statement not covered" >      this.expect(2);</span>
 <span class="cstat-no" title="statement not covered" >      super.parseBlockOrModuleBlockBody(node.body = [], void 0, true, 4);</span>
+<span class="cstat-no" title="statement not covered" >      this.next();</span>
 <span class="cstat-no" title="statement not covered" >      if (!isGlobal) {</span>
 <span class="cstat-no" title="statement not covered" >        this.scope.exit();</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
@@ -46779,7 +46731,7 @@
 <span class="cstat-no" title="statement not covered" >        expr.typeParameters = typeParameters;</span>
 <span class="cstat-no" title="statement not covered" >        if (this.hasPlugin("jsx") &amp;&amp; expr.typeParameters.params.length === 1 &amp;&amp; !expr.typeParameters.extra?.trailingComma) {</span>
 <span class="cstat-no" title="statement not covered" >          const parameter = expr.typeParameters.params[0];</span>
-<span class="cstat-no" title="statement not covered" >          if (!parameter.constraint) {</span>
+<span class="cstat-no" title="statement not covered" >          if (!parameter.constraint &amp;&amp; !parameter.default) {</span>
 <span class="cstat-no" title="statement not covered" >            this.raise(TSErrors.SingleTypeParameterWithoutTrailingComma, this.optionFlags &amp; 256 ? createPositionWithColumnOffset(parameter.loc.end, 1) : parameter, {</span>
 <span class="cstat-no" title="statement not covered" >              typeParameterName: parameter.name.name</span>
 <span class="cstat-no" title="statement not covered" >            });</span>
@@ -47554,8 +47506,8 @@
 <span class="cstat-no" title="statement not covered" >      stmtPlaceholder.name = expr.name;</span>
 <span class="cstat-no" title="statement not covered" >      return this.finishPlaceholder(stmtPlaceholder, "Statement");</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    parseBlock(allowDirectives, createNewLexicalScope, afterBlockParse) {</span>
-<span class="cstat-no" title="statement not covered" >      return this.parsePlaceholder("BlockStatement") || super.parseBlock(allowDirectives, createNewLexicalScope, afterBlockParse);</span>
+<span class="cstat-no" title="statement not covered" >    parseBlock(createNewLexicalScope) {</span>
+<span class="cstat-no" title="statement not covered" >      return this.parsePlaceholder("BlockStatement") || super.parseBlock(createNewLexicalScope);</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    parseFunctionId(requireId) {</span>
 <span class="cstat-no" title="statement not covered" >      return this.parsePlaceholder("Identifier") || super.parseFunctionId(requireId);</span>
@@ -49762,7 +49714,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-02T21:06:04.314Z
+                at 2026-12-04T00:44:20.048Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
