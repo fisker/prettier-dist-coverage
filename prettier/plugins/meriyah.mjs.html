@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">23.5% </span>
+                <span class="strong">23.55% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>1907/8112</span>
+                <span class='fraction'>1914/8127</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">40.93% </span>
+                <span class="strong">40.34% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>140/342</span>
+                <span class='fraction'>140/347</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">23.5% </span>
+                <span class="strong">23.55% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>1907/8112</span>
+                <span class='fraction'>1914/8127</span>
             </div>
         
             
@@ -8175,7 +8175,22 @@
 <a name='L8110'></a><a href='#L8110'>8110</a>
 <a name='L8111'></a><a href='#L8111'>8111</a>
 <a name='L8112'></a><a href='#L8112'>8112</a>
-<a name='L8113'></a><a href='#L8113'>8113</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">5x</span>
+<a name='L8113'></a><a href='#L8113'>8113</a>
+<a name='L8114'></a><a href='#L8114'>8114</a>
+<a name='L8115'></a><a href='#L8115'>8115</a>
+<a name='L8116'></a><a href='#L8116'>8116</a>
+<a name='L8117'></a><a href='#L8117'>8117</a>
+<a name='L8118'></a><a href='#L8118'>8118</a>
+<a name='L8119'></a><a href='#L8119'>8119</a>
+<a name='L8120'></a><a href='#L8120'>8120</a>
+<a name='L8121'></a><a href='#L8121'>8121</a>
+<a name='L8122'></a><a href='#L8122'>8122</a>
+<a name='L8123'></a><a href='#L8123'>8123</a>
+<a name='L8124'></a><a href='#L8124'>8124</a>
+<a name='L8125'></a><a href='#L8125'>8125</a>
+<a name='L8126'></a><a href='#L8126'>8126</a>
+<a name='L8127'></a><a href='#L8127'>8127</a>
+<a name='L8128'></a><a href='#L8128'>8128</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-yes">14x</span>
@@ -15921,6 +15936,21 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">60x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -24041,6 +24071,21 @@ function postprocess(ast, options) {
 <span class="cstat-no" title="statement not covered" >          };</span>
 <span class="cstat-no" title="statement not covered" >          return expression;</span>
 <span class="cstat-no" title="statement not covered" >        }</span>
+        // `babel` still produces the legacy Flow enum bodies
+        // https://github.com/facebook/flow/blob/HEAD/Changelog.md#03370
+<span class="branch-0 cbranch-no" title="branch not covered" >        case "EnumBooleanBody":</span>
+<span class="branch-0 cbranch-no" title="branch not covered" >        case "EnumNumberBody":</span>
+<span class="branch-0 cbranch-no" title="branch not covered" >        case "EnumBigIntBody":</span>
+<span class="branch-0 cbranch-no" title="branch not covered" >        case "EnumStringBody":</span>
+<span class="branch-0 cbranch-no" title="branch not covered" >        case "EnumSymbolBody":</span>
+<span class="cstat-no" title="statement not covered" >          node.explicitType = node.explicitType || type === "EnumSymbolBody" ? type.slice(</span>
+<span class="cstat-no" title="statement not covered" >            // `Enum`</span>
+<span class="cstat-no" title="statement not covered" >            4,</span>
+<span class="cstat-no" title="statement not covered" >            // `Body`</span>
+<span class="cstat-no" title="statement not covered" >            -4</span>
+<span class="cstat-no" title="statement not covered" >          ).toLowerCase() : null;</span>
+<span class="cstat-no" title="statement not covered" >          node.type = "EnumBody";</span>
+<span class="cstat-no" title="statement not covered" >          break;</span>
         // This happened when use `oxc-parser` to parse `` `${foo satisfies bar}`; ``
         // https://github.com/oxc-project/oxc/issues/11313
 <span class="branch-0 cbranch-no" title="branch not covered" >        case "TemplateLiteral":</span>
@@ -24406,7 +24451,7 @@ export {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-06T06:57:46.314Z
+                at 2026-12-07T07:31:29.715Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

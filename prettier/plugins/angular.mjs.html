@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0.06% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>5/7772</span>
+                <span class='fraction'>5/7787</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0.06% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>5/7772</span>
+                <span class='fraction'>5/7787</span>
             </div>
         
             
@@ -7835,7 +7835,22 @@
 <a name='L7770'></a><a href='#L7770'>7770</a>
 <a name='L7771'></a><a href='#L7771'>7771</a>
 <a name='L7772'></a><a href='#L7772'>7772</a>
-<a name='L7773'></a><a href='#L7773'>7773</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<a name='L7773'></a><a href='#L7773'>7773</a>
+<a name='L7774'></a><a href='#L7774'>7774</a>
+<a name='L7775'></a><a href='#L7775'>7775</a>
+<a name='L7776'></a><a href='#L7776'>7776</a>
+<a name='L7777'></a><a href='#L7777'>7777</a>
+<a name='L7778'></a><a href='#L7778'>7778</a>
+<a name='L7779'></a><a href='#L7779'>7779</a>
+<a name='L7780'></a><a href='#L7780'>7780</a>
+<a name='L7781'></a><a href='#L7781'>7781</a>
+<a name='L7782'></a><a href='#L7782'>7782</a>
+<a name='L7783'></a><a href='#L7783'>7783</a>
+<a name='L7784'></a><a href='#L7784'>7784</a>
+<a name='L7785'></a><a href='#L7785'>7785</a>
+<a name='L7786'></a><a href='#L7786'>7786</a>
+<a name='L7787'></a><a href='#L7787'>7787</a>
+<a name='L7788'></a><a href='#L7788'>7788</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -13882,6 +13897,21 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -23179,6 +23209,21 @@
 <span class="cstat-no" title="statement not covered" >          };</span>
 <span class="cstat-no" title="statement not covered" >          return expression;</span>
 <span class="cstat-no" title="statement not covered" >        }</span>
+<span class="cstat-no" title="statement not covered" >        // `babel` still produces the legacy Flow enum bodies</span>
+<span class="cstat-no" title="statement not covered" >        // https://github.com/facebook/flow/blob/HEAD/Changelog.md#03370</span>
+<span class="cstat-no" title="statement not covered" >        case "EnumBooleanBody":</span>
+<span class="cstat-no" title="statement not covered" >        case "EnumNumberBody":</span>
+<span class="cstat-no" title="statement not covered" >        case "EnumBigIntBody":</span>
+<span class="cstat-no" title="statement not covered" >        case "EnumStringBody":</span>
+<span class="cstat-no" title="statement not covered" >        case "EnumSymbolBody":</span>
+<span class="cstat-no" title="statement not covered" >          node.explicitType = node.explicitType || type === "EnumSymbolBody" ? type.slice(</span>
+<span class="cstat-no" title="statement not covered" >            // `Enum`</span>
+<span class="cstat-no" title="statement not covered" >            4,</span>
+<span class="cstat-no" title="statement not covered" >            // `Body`</span>
+<span class="cstat-no" title="statement not covered" >            -4</span>
+<span class="cstat-no" title="statement not covered" >          ).toLowerCase() : null;</span>
+<span class="cstat-no" title="statement not covered" >          node.type = "EnumBody";</span>
+<span class="cstat-no" title="statement not covered" >          break;</span>
 <span class="cstat-no" title="statement not covered" >        // This happened when use `oxc-parser` to parse `` `${foo satisfies bar}`; ``</span>
 <span class="cstat-no" title="statement not covered" >        // https://github.com/oxc-project/oxc/issues/11313</span>
 <span class="cstat-no" title="statement not covered" >        case "TemplateLiteral":</span>
@@ -23386,7 +23431,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-06T06:57:46.314Z
+                at 2026-12-07T07:31:29.715Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
