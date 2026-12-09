@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0.06% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>5/7821</span>
+                <span class='fraction'>5/7831</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0.06% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>5/7821</span>
+                <span class='fraction'>5/7831</span>
             </div>
         
             
@@ -7883,8 +7883,17 @@
 <a name='L7818'></a><a href='#L7818'>7818</a>
 <a name='L7819'></a><a href='#L7819'>7819</a>
 <a name='L7820'></a><a href='#L7820'>7820</a>
-<a name='L7821'></a><a href='#L7821'>7821</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<a name='L7821'></a><a href='#L7821'>7821</a>
+<a name='L7822'></a><a href='#L7822'>7822</a>
+<a name='L7823'></a><a href='#L7823'>7823</a>
+<a name='L7824'></a><a href='#L7824'>7824</a>
+<a name='L7825'></a><a href='#L7825'>7825</a>
+<a name='L7826'></a><a href='#L7826'>7826</a>
+<a name='L7827'></a><a href='#L7827'>7827</a>
+<a name='L7828'></a><a href='#L7828'>7828</a>
+<a name='L7829'></a><a href='#L7829'>7829</a>
+<a name='L7830'></a><a href='#L7830'>7830</a>
+<a name='L7831'></a><a href='#L7831'>7831</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -13966,6 +13975,17 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -15770,38 +15790,6 @@
 <span class="cstat-no" title="statement not covered" >    __ng_directive: () =&gt; __ng_directive,</span>
 <span class="cstat-no" title="statement not covered" >    __ng_interpolation: () =&gt; __ng_interpolation</span>
 <span class="cstat-no" title="statement not covered" >  });</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >  // node_modules/angular-estree-parser/dist/utilities.js</span>
-<span class="cstat-no" title="statement not covered" >  function getCharacterSearchTestFunction(pattern) {</span>
-<span class="cstat-no" title="statement not covered" >    if (typeof pattern === "string") return (character) =&gt; character === pattern;</span>
-<span class="cstat-no" title="statement not covered" >    return (character) =&gt; pattern.test(character);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  function getCharacterIndex(text, pattern, fromIndex) {</span>
-<span class="cstat-no" title="statement not covered" >    const test = getCharacterSearchTestFunction(pattern);</span>
-<span class="cstat-no" title="statement not covered" >    for (let index = fromIndex; index &lt; text.length; index++) {</span>
-<span class="cstat-no" title="statement not covered" >      const character = text[index];</span>
-<span class="cstat-no" title="statement not covered" >      if (test(character)) return index;</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    throw new Error(`Cannot find character ${pattern} from index ${fromIndex} in ${JSON.stringify(text)}`);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  function lowercaseFirst(str) {</span>
-<span class="cstat-no" title="statement not covered" >    return str.slice(0, 1).toLowerCase() + str.slice(1);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  function sourceSpanToLocationInformation(span) {</span>
-<span class="cstat-no" title="statement not covered" >    const { start, end } = span;</span>
-<span class="cstat-no" title="statement not covered" >    return {</span>
-<span class="cstat-no" title="statement not covered" >      start,</span>
-<span class="cstat-no" title="statement not covered" >      end,</span>
-<span class="cstat-no" title="statement not covered" >      range: [start, end]</span>
-<span class="cstat-no" title="statement not covered" >    };</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  function isParenthesized(node) {</span>
-<span class="cstat-no" title="statement not covered" >    return Boolean(node.extra?.parenthesized);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  function isOptionalObjectOrCallee(node) {</span>
-<span class="cstat-no" title="statement not covered" >    if (node.type === "TSNonNullExpression" &amp;&amp; !isParenthesized(node)) return isOptionalObjectOrCallee(node.expression);</span>
-<span class="cstat-no" title="statement not covered" >    return (node.type === "OptionalCallExpression" || node.type === "OptionalMemberExpression") &amp;&amp; !isParenthesized(node);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >  // node_modules/@angular/compiler/fesm2022/_index-chunk.mjs</span>
 <span class="cstat-no" title="statement not covered" >  var ParseSpan = class {</span>
@@ -21510,6 +21498,35 @@
 <span class="cstat-no" title="statement not covered" >  var REGISTRY$1 = new DomElementSchemaRegistry();</span>
 <span class="cstat-no" title="statement not covered" >  var REGISTRY = new DomElementSchemaRegistry();</span>
 <span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >  // node_modules/angular-estree-parser/dist/utilities.js</span>
+<span class="cstat-no" title="statement not covered" >  function getCharacterSearchTestFunction(pattern) {</span>
+<span class="cstat-no" title="statement not covered" >    if (typeof pattern === "string") return (character) =&gt; character === pattern;</span>
+<span class="cstat-no" title="statement not covered" >    return (character) =&gt; pattern.test(character);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  function getCharacterIndex(text, pattern, fromIndex) {</span>
+<span class="cstat-no" title="statement not covered" >    const test = getCharacterSearchTestFunction(pattern);</span>
+<span class="cstat-no" title="statement not covered" >    for (let index = fromIndex; index &lt; text.length; index++) if (test(text[index])) return index;</span>
+<span class="cstat-no" title="statement not covered" >    throw new Error(`Cannot find character ${pattern} from index ${fromIndex} in ${JSON.stringify(text)}`);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  function lowercaseFirst(str) {</span>
+<span class="cstat-no" title="statement not covered" >    return str.slice(0, 1).toLowerCase() + str.slice(1);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  function sourceSpanToLocationInformation(span) {</span>
+<span class="cstat-no" title="statement not covered" >    const { start, end } = span;</span>
+<span class="cstat-no" title="statement not covered" >    return {</span>
+<span class="cstat-no" title="statement not covered" >      start,</span>
+<span class="cstat-no" title="statement not covered" >      end,</span>
+<span class="cstat-no" title="statement not covered" >      range: [start, end]</span>
+<span class="cstat-no" title="statement not covered" >    };</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  function isParenthesized(node) {</span>
+<span class="cstat-no" title="statement not covered" >    return Boolean(node.extra?.parenthesized);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  function isOptionalObjectOrCallee(node) {</span>
+<span class="cstat-no" title="statement not covered" >    if (node.type === "TSNonNullExpression" &amp;&amp; !isParenthesized(node)) return isOptionalObjectOrCallee(node.expression);</span>
+<span class="cstat-no" title="statement not covered" >    return (node.type === "OptionalCallExpression" || node.type === "OptionalMemberExpression") &amp;&amp; !isParenthesized(node);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >  // node_modules/angular-estree-parser/dist/angular-parser.js</span>
 <span class="cstat-no" title="statement not covered" >  var FILE_NAME = "test.html";</span>
 <span class="cstat-no" title="statement not covered" >  function getParseSourceSpan(text) {</span>
@@ -21606,12 +21623,14 @@
 <span class="cstat-no" title="statement not covered" >      let start = properties.start;</span>
 <span class="cstat-no" title="statement not covered" >      let end = properties.end;</span>
 <span class="cstat-no" title="statement not covered" >      let range = properties.range;</span>
-<span class="cstat-no" title="statement not covered" >      if (location) if (Array.isArray(location)) {</span>
-<span class="cstat-no" title="statement not covered" >        [start, end] = location;</span>
-<span class="cstat-no" title="statement not covered" >        range = location;</span>
-<span class="cstat-no" title="statement not covered" >      } else {</span>
-<span class="cstat-no" title="statement not covered" >        ({ start, end } = location.sourceSpan ?? location);</span>
-<span class="cstat-no" title="statement not covered" >        range = [start, end];</span>
+<span class="cstat-no" title="statement not covered" >      if (location) {</span>
+<span class="cstat-no" title="statement not covered" >        if (Array.isArray(location)) {</span>
+<span class="cstat-no" title="statement not covered" >          [start, end] = location;</span>
+<span class="cstat-no" title="statement not covered" >          range = location;</span>
+<span class="cstat-no" title="statement not covered" >        } else {</span>
+<span class="cstat-no" title="statement not covered" >          ({ start, end } = location.sourceSpan ?? location);</span>
+<span class="cstat-no" title="statement not covered" >          range = [start, end];</span>
+<span class="cstat-no" title="statement not covered" >        }</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
 <span class="cstat-no" title="statement not covered" >      if (range) [start, end] = range;</span>
 <span class="cstat-no" title="statement not covered" >      else if (typeof start === "number" &amp;&amp; typeof end === "number") range = [start, end];</span>
@@ -21642,14 +21661,14 @@
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >  // node_modules/angular-estree-parser/dist/_virtual/_rolldown/runtime.js</span>
 <span class="cstat-no" title="statement not covered" >  var __defProp2 = Object.defineProperty;</span>
-<span class="cstat-no" title="statement not covered" >  var __exportAll = (all, no_symbols) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    let target = {};</span>
+<span class="cstat-no" title="statement not covered" >  var __exportAll = (all, flags) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    let target = Object.setPrototypeOf({}, null);</span>
 <span class="cstat-no" title="statement not covered" >    for (var name in all) __defProp2(target, name, {</span>
 <span class="cstat-no" title="statement not covered" >      get: all[name],</span>
 <span class="cstat-no" title="statement not covered" >      enumerable: true</span>
 <span class="cstat-no" title="statement not covered" >    });</span>
-<span class="cstat-no" title="statement not covered" >    if (!no_symbols) __defProp2(target, Symbol.toStringTag, { value: "Module" });</span>
-<span class="cstat-no" title="statement not covered" >    return target;</span>
+<span class="cstat-no" title="statement not covered" >    if (!(flags &amp; 1)) __defProp2(target, Symbol.toStringTag, { value: "Module" });</span>
+<span class="cstat-no" title="statement not covered" >    return flags &amp; 2 ? target : Object.preventExtensions(target);</span>
 <span class="cstat-no" title="statement not covered" >  };</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >  // node_modules/angular-estree-parser/dist/ast-transform/transforms/transform-array-expression.js</span>
@@ -21863,15 +21882,16 @@
 <span class="cstat-no" title="statement not covered" >          argument: transformer.transformChild(valueNode)</span>
 <span class="cstat-no" title="statement not covered" >        }, range);</span>
 <span class="cstat-no" title="statement not covered" >        const shorthand = Boolean(keyNode.isShorthandInitialized);</span>
+<span class="cstat-no" title="statement not covered" >        const key = createChild(keyNode.quoted ? {</span>
+<span class="cstat-no" title="statement not covered" >          type: "StringLiteral",</span>
+<span class="cstat-no" title="statement not covered" >          value: keyNode.key</span>
+<span class="cstat-no" title="statement not covered" >        } : {</span>
+<span class="cstat-no" title="statement not covered" >          type: "Identifier",</span>
+<span class="cstat-no" title="statement not covered" >          name: keyNode.key</span>
+<span class="cstat-no" title="statement not covered" >        }, keyNode.sourceSpan);</span>
 <span class="cstat-no" title="statement not covered" >        return createChild({</span>
 <span class="cstat-no" title="statement not covered" >          type: "ObjectProperty",</span>
-<span class="cstat-no" title="statement not covered" >          key: createChild(keyNode.quoted ? {</span>
-<span class="cstat-no" title="statement not covered" >            type: "StringLiteral",</span>
-<span class="cstat-no" title="statement not covered" >            value: keyNode.key</span>
-<span class="cstat-no" title="statement not covered" >          } : {</span>
-<span class="cstat-no" title="statement not covered" >            type: "Identifier",</span>
-<span class="cstat-no" title="statement not covered" >            name: keyNode.key</span>
-<span class="cstat-no" title="statement not covered" >          }, keyNode.sourceSpan),</span>
+<span class="cstat-no" title="statement not covered" >          key,</span>
 <span class="cstat-no" title="statement not covered" >          value: transformer.transformChild(valueNode),</span>
 <span class="cstat-no" title="statement not covered" >          shorthand,</span>
 <span class="cstat-no" title="statement not covered" >          computed: false,</span>
@@ -21945,12 +21965,21 @@
 <span class="cstat-no" title="statement not covered" >  var visitPrefixNot = transformUnaryExpression("!");</span>
 <span class="cstat-no" title="statement not covered" >  var visitTypeofExpression = transformUnaryExpression("typeof");</span>
 <span class="cstat-no" title="statement not covered" >  var visitVoidExpression = transformUnaryExpression("void");</span>
-<span class="cstat-no" title="statement not covered" >  var visitUnary = (node, transformer) =&gt; ({</span>
-<span class="cstat-no" title="statement not covered" >    type: "UnaryExpression",</span>
-<span class="cstat-no" title="statement not covered" >    prefix: true,</span>
-<span class="cstat-no" title="statement not covered" >    argument: transformer.transformChild(node.expr),</span>
-<span class="cstat-no" title="statement not covered" >    operator: node.operator</span>
-<span class="cstat-no" title="statement not covered" >  });</span>
+<span class="cstat-no" title="statement not covered" >  var visitUnary = (node, transformer) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    const { operator, expr: expression } = node;</span>
+<span class="cstat-no" title="statement not covered" >    if (operator === "++" || operator === "--") return {</span>
+<span class="cstat-no" title="statement not covered" >      type: "UpdateExpression",</span>
+<span class="cstat-no" title="statement not covered" >      prefix: node.isPrefix,</span>
+<span class="cstat-no" title="statement not covered" >      operator,</span>
+<span class="cstat-no" title="statement not covered" >      argument: transformer.transformChild(expression)</span>
+<span class="cstat-no" title="statement not covered" >    };</span>
+<span class="cstat-no" title="statement not covered" >    return {</span>
+<span class="cstat-no" title="statement not covered" >      type: "UnaryExpression",</span>
+<span class="cstat-no" title="statement not covered" >      prefix: true,</span>
+<span class="cstat-no" title="statement not covered" >      operator,</span>
+<span class="cstat-no" title="statement not covered" >      argument: transformer.transformChild(expression)</span>
+<span class="cstat-no" title="statement not covered" >    };</span>
+<span class="cstat-no" title="statement not covered" >  };</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >  // node_modules/angular-estree-parser/dist/ast-transform/transforms/transform-unexpected-node.js</span>
 <span class="cstat-no" title="statement not covered" >  var transformUnexpectedNode = (node) =&gt; {</span>
@@ -22123,7 +22152,6 @@
 <span class="cstat-no" title="statement not covered" >        break;</span>
 <span class="cstat-no" title="statement not covered" >      case "\\":</span>
 <span class="cstat-no" title="statement not covered" >        hasBackSlash = !hasBackSlash;</span>
-<span class="cstat-no" title="statement not covered" >        break;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >  }, fixTemplateBindingSpan_fn = function(templateBinding) {</span>
 <span class="cstat-no" title="statement not covered" >    __privateMethod(this, __this_instances, fixSpan_fn).call(this, templateBinding.key.span);</span>
@@ -22347,10 +22375,12 @@
 <span class="cstat-no" title="statement not covered" >  ]);</span>
 <span class="cstat-no" title="statement not covered" >  var isExportDeclaration = createTypeCheckFunction([</span>
 <span class="cstat-no" title="statement not covered" >    "ExportDefaultDeclaration",</span>
-<span class="cstat-no" title="statement not covered" >    "DeclareExportDeclaration",</span>
 <span class="cstat-no" title="statement not covered" >    "ExportNamedDeclaration",</span>
 <span class="cstat-no" title="statement not covered" >    "ExportAllDeclaration",</span>
+<span class="cstat-no" title="statement not covered" >    "DeclareExportDeclaration",</span>
+<span class="cstat-no" title="statement not covered" >    // Flow</span>
 <span class="cstat-no" title="statement not covered" >    "DeclareExportAllDeclaration"</span>
+<span class="cstat-no" title="statement not covered" >    // Flow</span>
 <span class="cstat-no" title="statement not covered" >  ]);</span>
 <span class="cstat-no" title="statement not covered" >  var isExportAssignment = createTypeCheckFunction([</span>
 <span class="cstat-no" title="statement not covered" >    "TSExportAssignment",</span>
@@ -23076,7 +23106,7 @@
 <span class="cstat-no" title="statement not covered" >    TSEnumBody: vk[37],</span>
 <span class="cstat-no" title="statement not covered" >    TSEnumDeclaration: vk[28],</span>
 <span class="cstat-no" title="statement not covered" >    TSEnumMember: ["id", "initializer"],</span>
-<span class="cstat-no" title="statement not covered" >    TSModuleDeclaration: vk[28],</span>
+<span class="cstat-no" title="statement not covered" >    TSModuleDeclaration: ["id", "body", "attributes"],</span>
 <span class="cstat-no" title="statement not covered" >    TSModuleBlock: vk[19],</span>
 <span class="cstat-no" title="statement not covered" >    TSImportType: ["source", "options", "qualifier", "typeArguments"],</span>
 <span class="cstat-no" title="statement not covered" >    TSImportEqualsDeclaration: vk[49],</span>
@@ -23108,6 +23138,9 @@
 <span class="cstat-no" title="statement not covered" >    TSPublicKeyword: [],</span>
 <span class="cstat-no" title="statement not covered" >    TSReadonlyKeyword: [],</span>
 <span class="cstat-no" title="statement not covered" >    TSStaticKeyword: [],</span>
+<span class="cstat-no" title="statement not covered" >    TSJSDocUnknownType: [],</span>
+<span class="cstat-no" title="statement not covered" >    TSJSDocNonNullableType: vk[29],</span>
+<span class="cstat-no" title="statement not covered" >    TSJSDocNullableType: vk[29],</span>
 <span class="cstat-no" title="statement not covered" >    AbstractMethodDefinition: vk[24],</span>
 <span class="cstat-no" title="statement not covered" >    AbstractPropertyDefinition: ["key", "value", "typeAnnotation", "variance"],</span>
 <span class="cstat-no" title="statement not covered" >    AsConstExpression: vk[8],</span>
@@ -23188,9 +23221,6 @@
 <span class="cstat-no" title="statement not covered" >    JsExpressionRoot: vk[55],</span>
 <span class="cstat-no" title="statement not covered" >    JsonRoot: vk[55],</span>
 <span class="cstat-no" title="statement not covered" >    TSJSDocAllType: [],</span>
-<span class="cstat-no" title="statement not covered" >    TSJSDocUnknownType: [],</span>
-<span class="cstat-no" title="statement not covered" >    TSJSDocNullableType: vk[29],</span>
-<span class="cstat-no" title="statement not covered" >    TSJSDocNonNullableType: vk[29],</span>
 <span class="cstat-no" title="statement not covered" >    EnumBigIntBody: vk[37]</span>
 <span class="cstat-no" title="statement not covered" >  };</span>
 <span class="cstat-no" title="statement not covered" ></span>
@@ -23530,7 +23560,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-08T10:38:10.730Z
+                at 2026-12-09T10:48:53.762Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

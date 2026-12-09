@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/12412</span>
+                <span class='fraction'>0/12414</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/12412</span>
+                <span class='fraction'>0/12414</span>
             </div>
         
             
@@ -12475,7 +12475,11 @@
 <a name='L12410'></a><a href='#L12410'>12410</a>
 <a name='L12411'></a><a href='#L12411'>12411</a>
 <a name='L12412'></a><a href='#L12412'>12412</a>
-<a name='L12413'></a><a href='#L12413'>12413</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<a name='L12413'></a><a href='#L12413'>12413</a>
+<a name='L12414'></a><a href='#L12414'>12414</a>
+<a name='L12415'></a><a href='#L12415'>12415</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -36027,10 +36031,12 @@
 <span class="cstat-no" title="statement not covered" >]);</span>
 <span class="cstat-no" title="statement not covered" >var isExportDeclaration = createTypeCheckFunction([</span>
 <span class="cstat-no" title="statement not covered" >  "ExportDefaultDeclaration",</span>
-<span class="cstat-no" title="statement not covered" >  "DeclareExportDeclaration",</span>
 <span class="cstat-no" title="statement not covered" >  "ExportNamedDeclaration",</span>
 <span class="cstat-no" title="statement not covered" >  "ExportAllDeclaration",</span>
+<span class="cstat-no" title="statement not covered" >  "DeclareExportDeclaration",</span>
+<span class="cstat-no" title="statement not covered" >  // Flow</span>
 <span class="cstat-no" title="statement not covered" >  "DeclareExportAllDeclaration"</span>
+<span class="cstat-no" title="statement not covered" >  // Flow</span>
 <span class="cstat-no" title="statement not covered" >]);</span>
 <span class="cstat-no" title="statement not covered" >var isExportAssignment = createTypeCheckFunction([</span>
 <span class="cstat-no" title="statement not covered" >  "TSExportAssignment",</span>
@@ -36737,7 +36743,7 @@
 <span class="cstat-no" title="statement not covered" >  TSEnumBody: vk[37],</span>
 <span class="cstat-no" title="statement not covered" >  TSEnumDeclaration: vk[28],</span>
 <span class="cstat-no" title="statement not covered" >  TSEnumMember: ["id", "initializer"],</span>
-<span class="cstat-no" title="statement not covered" >  TSModuleDeclaration: vk[28],</span>
+<span class="cstat-no" title="statement not covered" >  TSModuleDeclaration: ["id", "body", "attributes"],</span>
 <span class="cstat-no" title="statement not covered" >  TSModuleBlock: vk[19],</span>
 <span class="cstat-no" title="statement not covered" >  TSImportType: ["source", "options", "qualifier", "typeArguments"],</span>
 <span class="cstat-no" title="statement not covered" >  TSImportEqualsDeclaration: vk[49],</span>
@@ -36769,6 +36775,9 @@
 <span class="cstat-no" title="statement not covered" >  TSPublicKeyword: [],</span>
 <span class="cstat-no" title="statement not covered" >  TSReadonlyKeyword: [],</span>
 <span class="cstat-no" title="statement not covered" >  TSStaticKeyword: [],</span>
+<span class="cstat-no" title="statement not covered" >  TSJSDocUnknownType: [],</span>
+<span class="cstat-no" title="statement not covered" >  TSJSDocNonNullableType: vk[29],</span>
+<span class="cstat-no" title="statement not covered" >  TSJSDocNullableType: vk[29],</span>
 <span class="cstat-no" title="statement not covered" >  AbstractMethodDefinition: vk[24],</span>
 <span class="cstat-no" title="statement not covered" >  AbstractPropertyDefinition: ["key", "value", "typeAnnotation", "variance"],</span>
 <span class="cstat-no" title="statement not covered" >  AsConstExpression: vk[8],</span>
@@ -36849,9 +36858,6 @@
 <span class="cstat-no" title="statement not covered" >  JsExpressionRoot: vk[55],</span>
 <span class="cstat-no" title="statement not covered" >  JsonRoot: vk[55],</span>
 <span class="cstat-no" title="statement not covered" >  TSJSDocAllType: [],</span>
-<span class="cstat-no" title="statement not covered" >  TSJSDocUnknownType: [],</span>
-<span class="cstat-no" title="statement not covered" >  TSJSDocNullableType: vk[29],</span>
-<span class="cstat-no" title="statement not covered" >  TSJSDocNonNullableType: vk[29],</span>
 <span class="cstat-no" title="statement not covered" >  EnumBigIntBody: vk[37]</span>
 <span class="cstat-no" title="statement not covered" >};</span>
 <span class="cstat-no" title="statement not covered" ></span>
@@ -37306,7 +37312,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-08T10:38:10.730Z
+                at 2026-12-09T10:48:53.762Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
