@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/26091</span>
+                <span class='fraction'>0/26107</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/26091</span>
+                <span class='fraction'>0/26107</span>
             </div>
         
             
@@ -26154,7 +26154,39 @@
 <a name='L26089'></a><a href='#L26089'>26089</a>
 <a name='L26090'></a><a href='#L26090'>26090</a>
 <a name='L26091'></a><a href='#L26091'>26091</a>
-<a name='L26092'></a><a href='#L26092'>26092</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<a name='L26092'></a><a href='#L26092'>26092</a>
+<a name='L26093'></a><a href='#L26093'>26093</a>
+<a name='L26094'></a><a href='#L26094'>26094</a>
+<a name='L26095'></a><a href='#L26095'>26095</a>
+<a name='L26096'></a><a href='#L26096'>26096</a>
+<a name='L26097'></a><a href='#L26097'>26097</a>
+<a name='L26098'></a><a href='#L26098'>26098</a>
+<a name='L26099'></a><a href='#L26099'>26099</a>
+<a name='L26100'></a><a href='#L26100'>26100</a>
+<a name='L26101'></a><a href='#L26101'>26101</a>
+<a name='L26102'></a><a href='#L26102'>26102</a>
+<a name='L26103'></a><a href='#L26103'>26103</a>
+<a name='L26104'></a><a href='#L26104'>26104</a>
+<a name='L26105'></a><a href='#L26105'>26105</a>
+<a name='L26106'></a><a href='#L26106'>26106</a>
+<a name='L26107'></a><a href='#L26107'>26107</a>
+<a name='L26108'></a><a href='#L26108'>26108</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -67800,6 +67832,145 @@
 <span class="cstat-no" title="statement not covered" >  return node?.prettierIgnore || hasComment(node, CommentCheckFlags.PrettierIgnore);</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 <span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >// node_modules/escape-string-regexp/index.js</span>
+<span class="cstat-no" title="statement not covered" >function escapeStringRegexp(string) {</span>
+<span class="cstat-no" title="statement not covered" >  if (typeof string !== "string") {</span>
+<span class="cstat-no" title="statement not covered" >    throw new TypeError("Expected a string");</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  return string.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&amp;").replace(/-/g, "\\x2d");</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >// src/utilities/whitespace-utilities.js</span>
+<span class="cstat-no" title="statement not covered" >var WhitespaceUtilities = class {</span>
+<span class="cstat-no" title="statement not covered" >  #whitespaceCharacters;</span>
+<span class="cstat-no" title="statement not covered" >  constructor(whitespaceCharacters) {</span>
+<span class="cstat-no" title="statement not covered" >    this.#whitespaceCharacters = new Set(whitespaceCharacters);</span>
+<span class="cstat-no" title="statement not covered" >    if (false) {</span>
+<span class="cstat-no" title="statement not covered" >      throw new TypeError(`Invalid characters: ${JSON.stringify(whitespaceCharacters)}`);</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  getLeadingWhitespaceCount(text) {</span>
+<span class="cstat-no" title="statement not covered" >    const whitespaceCharacters = this.#whitespaceCharacters;</span>
+<span class="cstat-no" title="statement not covered" >    let count = 0;</span>
+<span class="cstat-no" title="statement not covered" >    for (let index = 0; index &lt; text.length &amp;&amp; whitespaceCharacters.has(text.charAt(index)); index++) {</span>
+<span class="cstat-no" title="statement not covered" >      count++;</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
+<span class="cstat-no" title="statement not covered" >    return count;</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  getTrailingWhitespaceCount(text) {</span>
+<span class="cstat-no" title="statement not covered" >    const whitespaceCharacters = this.#whitespaceCharacters;</span>
+<span class="cstat-no" title="statement not covered" >    let count = 0;</span>
+<span class="cstat-no" title="statement not covered" >    for (let index = text.length - 1; index &gt;= 0 &amp;&amp; whitespaceCharacters.has(text.charAt(index)); index--) {</span>
+<span class="cstat-no" title="statement not covered" >      count++;</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
+<span class="cstat-no" title="statement not covered" >    return count;</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  getLeadingWhitespace(text) {</span>
+<span class="cstat-no" title="statement not covered" >    const count = this.getLeadingWhitespaceCount(text);</span>
+<span class="cstat-no" title="statement not covered" >    return text.slice(0, count);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  getTrailingWhitespace(text) {</span>
+<span class="cstat-no" title="statement not covered" >    const count = this.getTrailingWhitespaceCount(text);</span>
+<span class="cstat-no" title="statement not covered" >    return text.slice(text.length - count);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  hasLeadingWhitespace(text) {</span>
+<span class="cstat-no" title="statement not covered" >    return this.#whitespaceCharacters.has(text.charAt(0));</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  hasTrailingWhitespace(text) {</span>
+<span class="cstat-no" title="statement not covered" >    return this.#whitespaceCharacters.has(method_at_default(</span>
+<span class="cstat-no" title="statement not covered" >      /* OPTIONAL_OBJECT: false */</span>
+<span class="cstat-no" title="statement not covered" >      0,</span>
+<span class="cstat-no" title="statement not covered" >      text,</span>
+<span class="cstat-no" title="statement not covered" >      -1</span>
+<span class="cstat-no" title="statement not covered" >    ));</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  trimStart(text) {</span>
+<span class="cstat-no" title="statement not covered" >    const count = this.getLeadingWhitespaceCount(text);</span>
+<span class="cstat-no" title="statement not covered" >    return text.slice(count);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  trimEnd(text) {</span>
+<span class="cstat-no" title="statement not covered" >    const count = this.getTrailingWhitespaceCount(text);</span>
+<span class="cstat-no" title="statement not covered" >    return text.slice(0, text.length - count);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  trim(text) {</span>
+<span class="cstat-no" title="statement not covered" >    return this.trimEnd(this.trimStart(text));</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  split(text, captureWhitespace = false) {</span>
+<span class="cstat-no" title="statement not covered" >    const pattern = `[${escapeStringRegexp([...this.#whitespaceCharacters].join(""))}]+`;</span>
+<span class="cstat-no" title="statement not covered" >    const regexp = new RegExp(captureWhitespace ? `(${pattern})` : pattern);</span>
+<span class="cstat-no" title="statement not covered" >    return text.split(regexp);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  hasWhitespaceCharacter(text) {</span>
+<span class="cstat-no" title="statement not covered" >    const whitespaceCharacters = this.#whitespaceCharacters;</span>
+<span class="cstat-no" title="statement not covered" >    return Array.prototype.some.call(text, (character) =&gt; whitespaceCharacters.has(character));</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  hasNonWhitespaceCharacter(text) {</span>
+<span class="cstat-no" title="statement not covered" >    const whitespaceCharacters = this.#whitespaceCharacters;</span>
+<span class="cstat-no" title="statement not covered" >    return Array.prototype.some.call(text, (character) =&gt; !whitespaceCharacters.has(character));</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  isWhitespaceOnly(text) {</span>
+<span class="cstat-no" title="statement not covered" >    const whitespaceCharacters = this.#whitespaceCharacters;</span>
+<span class="cstat-no" title="statement not covered" >    return Array.prototype.every.call(text, (character) =&gt; whitespaceCharacters.has(character));</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  #getMinIndentation(text) {</span>
+<span class="cstat-no" title="statement not covered" >    let minIndentation = Number.POSITIVE_INFINITY;</span>
+<span class="cstat-no" title="statement not covered" >    for (const line2 of text.split("\n")) {</span>
+<span class="cstat-no" title="statement not covered" >      if (line2.length === 0) {</span>
+<span class="cstat-no" title="statement not covered" >        continue;</span>
+<span class="cstat-no" title="statement not covered" >      }</span>
+<span class="cstat-no" title="statement not covered" >      const indentation = this.getLeadingWhitespaceCount(line2);</span>
+<span class="cstat-no" title="statement not covered" >      if (indentation === 0) {</span>
+<span class="cstat-no" title="statement not covered" >        return 0;</span>
+<span class="cstat-no" title="statement not covered" >      }</span>
+<span class="cstat-no" title="statement not covered" >      if (line2.length === indentation) {</span>
+<span class="cstat-no" title="statement not covered" >        continue;</span>
+<span class="cstat-no" title="statement not covered" >      }</span>
+<span class="cstat-no" title="statement not covered" >      if (indentation &lt; minIndentation) {</span>
+<span class="cstat-no" title="statement not covered" >        minIndentation = indentation;</span>
+<span class="cstat-no" title="statement not covered" >      }</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
+<span class="cstat-no" title="statement not covered" >    return minIndentation === Number.POSITIVE_INFINITY ? 0 : minIndentation;</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  dedentString(text) {</span>
+<span class="cstat-no" title="statement not covered" >    const minIndent = this.#getMinIndentation(text);</span>
+<span class="cstat-no" title="statement not covered" >    return minIndent === 0 ? text : text.split("\n").map((lineText) =&gt; lineText.slice(minIndent)).join("\n");</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >};</span>
+<span class="cstat-no" title="statement not covered" >var whitespace_utilities_default = WhitespaceUtilities;</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >// src/language-js/utilities/jsx-whitespace.js</span>
+<span class="cstat-no" title="statement not covered" >var jsxWhitespace = new whitespace_utilities_default(" \n\r	");</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >// src/language-js/utilities/is-meaningful-jsx-text.js</span>
+<span class="cstat-no" title="statement not covered" >function isMeaningfulJsxText(node) {</span>
+<span class="cstat-no" title="statement not covered" >  return node.type === "JSXText" &amp;&amp; (jsxWhitespace.hasNonWhitespaceCharacter(getRaw(node)) || !/\n/.test(getRaw(node)));</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >// src/language-js/utilities/has-jsx-ignore-comment.js</span>
+<span class="cstat-no" title="statement not covered" >function hasJsxIgnoreComment(path) {</span>
+<span class="cstat-no" title="statement not covered" >  const { node, parent } = path;</span>
+<span class="cstat-no" title="statement not covered" >  if (!isJsxElement(node) || !isJsxElement(parent)) {</span>
+<span class="cstat-no" title="statement not covered" >    return false;</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  const { index, siblings } = path;</span>
+<span class="cstat-no" title="statement not covered" >  let prevSibling;</span>
+<span class="cstat-no" title="statement not covered" >  for (let i = index; i &gt; 0; i--) {</span>
+<span class="cstat-no" title="statement not covered" >    const candidate = siblings[i - 1];</span>
+<span class="cstat-no" title="statement not covered" >    if (candidate.type === "JSXText" &amp;&amp; !isMeaningfulJsxText(candidate)) {</span>
+<span class="cstat-no" title="statement not covered" >      continue;</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
+<span class="cstat-no" title="statement not covered" >    prevSibling = candidate;</span>
+<span class="cstat-no" title="statement not covered" >    break;</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  return prevSibling?.type === "JSXExpressionContainer" &amp;&amp; prevSibling.expression.type === "JSXEmptyExpression" &amp;&amp; hasNodeIgnoreComment(prevSibling.expression);</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >// src/language-js/utilities/is-ignored.js</span>
+<span class="cstat-no" title="statement not covered" >function isIgnored(path) {</span>
+<span class="cstat-no" title="statement not covered" >  return hasNodeIgnoreComment(path.node) || hasJsxIgnoreComment(path);</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+<span class="cstat-no" title="statement not covered" >var is_ignored_default = isIgnored;</span>
+<span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >// src/language-js/utilities/is-iife-callee-or-tagged-template-expression-tag.js</span>
 <span class="cstat-no" title="statement not covered" >function isIifeCalleeOrTaggedTemplateExpressionTag(path) {</span>
 <span class="cstat-no" title="statement not covered" >  const { node } = path;</span>
@@ -71508,10 +71679,10 @@
 <span class="cstat-no" title="statement not covered" >  key === "patterns" &amp;&amp; parent.type === "MatchOrPattern" || isIifeCalleeOrTaggedTemplateExpressionTag(path)) {</span>
 <span class="cstat-no" title="statement not covered" >    return true;</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  const { node } = path;</span>
-<span class="cstat-no" title="statement not covered" >  if (hasNodeIgnoreComment(node)) {</span>
+<span class="cstat-no" title="statement not covered" >  if (is_ignored_default(path)) {</span>
 <span class="cstat-no" title="statement not covered" >    return false;</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  const { node } = path;</span>
 <span class="cstat-no" title="statement not covered" >  if (node.type === "ExpressionStatement") {</span>
 <span class="cstat-no" title="statement not covered" >    return shouldExpressionStatementPrintOwnComments(path, options2);</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
@@ -72253,6 +72424,10 @@
 <span class="cstat-no" title="statement not covered" >  if (original.type === "TemplateLiteral") {</span>
 <span class="cstat-no" title="statement not covered" >    removeTemplateElementsValue(cloned);</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  if (original.type === "ObjectTypeAnnotation" &amp;&amp; // @ts-expect-error -- optional</span>
+<span class="cstat-no" title="statement not covered" >  (original.separator === "comma" || original.separator === "semicolon")) {</span>
+<span class="cstat-no" title="statement not covered" >    delete cloned.separator;</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 <span class="cstat-no" title="statement not covered" >massageAstNode.ignoredProperties = ignoredProperties;</span>
 <span class="cstat-no" title="statement not covered" ></span>
@@ -72292,145 +72467,6 @@
 <span class="cstat-no" title="statement not covered" >    "/"</span>
 <span class="cstat-no" title="statement not covered" >  ];</span>
 <span class="cstat-no" title="statement not covered" >}</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >// node_modules/escape-string-regexp/index.js</span>
-<span class="cstat-no" title="statement not covered" >function escapeStringRegexp(string) {</span>
-<span class="cstat-no" title="statement not covered" >  if (typeof string !== "string") {</span>
-<span class="cstat-no" title="statement not covered" >    throw new TypeError("Expected a string");</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  return string.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&amp;").replace(/-/g, "\\x2d");</span>
-<span class="cstat-no" title="statement not covered" >}</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >// src/utilities/whitespace-utilities.js</span>
-<span class="cstat-no" title="statement not covered" >var WhitespaceUtilities = class {</span>
-<span class="cstat-no" title="statement not covered" >  #whitespaceCharacters;</span>
-<span class="cstat-no" title="statement not covered" >  constructor(whitespaceCharacters) {</span>
-<span class="cstat-no" title="statement not covered" >    this.#whitespaceCharacters = new Set(whitespaceCharacters);</span>
-<span class="cstat-no" title="statement not covered" >    if (false) {</span>
-<span class="cstat-no" title="statement not covered" >      throw new TypeError(`Invalid characters: ${JSON.stringify(whitespaceCharacters)}`);</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  getLeadingWhitespaceCount(text) {</span>
-<span class="cstat-no" title="statement not covered" >    const whitespaceCharacters = this.#whitespaceCharacters;</span>
-<span class="cstat-no" title="statement not covered" >    let count = 0;</span>
-<span class="cstat-no" title="statement not covered" >    for (let index = 0; index &lt; text.length &amp;&amp; whitespaceCharacters.has(text.charAt(index)); index++) {</span>
-<span class="cstat-no" title="statement not covered" >      count++;</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    return count;</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  getTrailingWhitespaceCount(text) {</span>
-<span class="cstat-no" title="statement not covered" >    const whitespaceCharacters = this.#whitespaceCharacters;</span>
-<span class="cstat-no" title="statement not covered" >    let count = 0;</span>
-<span class="cstat-no" title="statement not covered" >    for (let index = text.length - 1; index &gt;= 0 &amp;&amp; whitespaceCharacters.has(text.charAt(index)); index--) {</span>
-<span class="cstat-no" title="statement not covered" >      count++;</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    return count;</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  getLeadingWhitespace(text) {</span>
-<span class="cstat-no" title="statement not covered" >    const count = this.getLeadingWhitespaceCount(text);</span>
-<span class="cstat-no" title="statement not covered" >    return text.slice(0, count);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  getTrailingWhitespace(text) {</span>
-<span class="cstat-no" title="statement not covered" >    const count = this.getTrailingWhitespaceCount(text);</span>
-<span class="cstat-no" title="statement not covered" >    return text.slice(text.length - count);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  hasLeadingWhitespace(text) {</span>
-<span class="cstat-no" title="statement not covered" >    return this.#whitespaceCharacters.has(text.charAt(0));</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  hasTrailingWhitespace(text) {</span>
-<span class="cstat-no" title="statement not covered" >    return this.#whitespaceCharacters.has(method_at_default(</span>
-<span class="cstat-no" title="statement not covered" >      /* OPTIONAL_OBJECT: false */</span>
-<span class="cstat-no" title="statement not covered" >      0,</span>
-<span class="cstat-no" title="statement not covered" >      text,</span>
-<span class="cstat-no" title="statement not covered" >      -1</span>
-<span class="cstat-no" title="statement not covered" >    ));</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  trimStart(text) {</span>
-<span class="cstat-no" title="statement not covered" >    const count = this.getLeadingWhitespaceCount(text);</span>
-<span class="cstat-no" title="statement not covered" >    return text.slice(count);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  trimEnd(text) {</span>
-<span class="cstat-no" title="statement not covered" >    const count = this.getTrailingWhitespaceCount(text);</span>
-<span class="cstat-no" title="statement not covered" >    return text.slice(0, text.length - count);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  trim(text) {</span>
-<span class="cstat-no" title="statement not covered" >    return this.trimEnd(this.trimStart(text));</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  split(text, captureWhitespace = false) {</span>
-<span class="cstat-no" title="statement not covered" >    const pattern = `[${escapeStringRegexp([...this.#whitespaceCharacters].join(""))}]+`;</span>
-<span class="cstat-no" title="statement not covered" >    const regexp = new RegExp(captureWhitespace ? `(${pattern})` : pattern);</span>
-<span class="cstat-no" title="statement not covered" >    return text.split(regexp);</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  hasWhitespaceCharacter(text) {</span>
-<span class="cstat-no" title="statement not covered" >    const whitespaceCharacters = this.#whitespaceCharacters;</span>
-<span class="cstat-no" title="statement not covered" >    return Array.prototype.some.call(text, (character) =&gt; whitespaceCharacters.has(character));</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  hasNonWhitespaceCharacter(text) {</span>
-<span class="cstat-no" title="statement not covered" >    const whitespaceCharacters = this.#whitespaceCharacters;</span>
-<span class="cstat-no" title="statement not covered" >    return Array.prototype.some.call(text, (character) =&gt; !whitespaceCharacters.has(character));</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  isWhitespaceOnly(text) {</span>
-<span class="cstat-no" title="statement not covered" >    const whitespaceCharacters = this.#whitespaceCharacters;</span>
-<span class="cstat-no" title="statement not covered" >    return Array.prototype.every.call(text, (character) =&gt; whitespaceCharacters.has(character));</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  #getMinIndentation(text) {</span>
-<span class="cstat-no" title="statement not covered" >    let minIndentation = Number.POSITIVE_INFINITY;</span>
-<span class="cstat-no" title="statement not covered" >    for (const line2 of text.split("\n")) {</span>
-<span class="cstat-no" title="statement not covered" >      if (line2.length === 0) {</span>
-<span class="cstat-no" title="statement not covered" >        continue;</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      const indentation = this.getLeadingWhitespaceCount(line2);</span>
-<span class="cstat-no" title="statement not covered" >      if (indentation === 0) {</span>
-<span class="cstat-no" title="statement not covered" >        return 0;</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      if (line2.length === indentation) {</span>
-<span class="cstat-no" title="statement not covered" >        continue;</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >      if (indentation &lt; minIndentation) {</span>
-<span class="cstat-no" title="statement not covered" >        minIndentation = indentation;</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    return minIndentation === Number.POSITIVE_INFINITY ? 0 : minIndentation;</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  dedentString(text) {</span>
-<span class="cstat-no" title="statement not covered" >    const minIndent = this.#getMinIndentation(text);</span>
-<span class="cstat-no" title="statement not covered" >    return minIndent === 0 ? text : text.split("\n").map((lineText) =&gt; lineText.slice(minIndent)).join("\n");</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >};</span>
-<span class="cstat-no" title="statement not covered" >var whitespace_utilities_default = WhitespaceUtilities;</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >// src/language-js/utilities/jsx-whitespace.js</span>
-<span class="cstat-no" title="statement not covered" >var jsxWhitespace = new whitespace_utilities_default(" \n\r	");</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >// src/language-js/utilities/is-meaningful-jsx-text.js</span>
-<span class="cstat-no" title="statement not covered" >function isMeaningfulJsxText(node) {</span>
-<span class="cstat-no" title="statement not covered" >  return node.type === "JSXText" &amp;&amp; (jsxWhitespace.hasNonWhitespaceCharacter(getRaw(node)) || !/\n/.test(getRaw(node)));</span>
-<span class="cstat-no" title="statement not covered" >}</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >// src/language-js/utilities/has-jsx-ignore-comment.js</span>
-<span class="cstat-no" title="statement not covered" >function hasJsxIgnoreComment(path) {</span>
-<span class="cstat-no" title="statement not covered" >  const { node, parent } = path;</span>
-<span class="cstat-no" title="statement not covered" >  if (!isJsxElement(node) || !isJsxElement(parent)) {</span>
-<span class="cstat-no" title="statement not covered" >    return false;</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  const { index, siblings } = path;</span>
-<span class="cstat-no" title="statement not covered" >  let prevSibling;</span>
-<span class="cstat-no" title="statement not covered" >  for (let i = index; i &gt; 0; i--) {</span>
-<span class="cstat-no" title="statement not covered" >    const candidate = siblings[i - 1];</span>
-<span class="cstat-no" title="statement not covered" >    if (candidate.type === "JSXText" &amp;&amp; !isMeaningfulJsxText(candidate)) {</span>
-<span class="cstat-no" title="statement not covered" >      continue;</span>
-<span class="cstat-no" title="statement not covered" >    }</span>
-<span class="cstat-no" title="statement not covered" >    prevSibling = candidate;</span>
-<span class="cstat-no" title="statement not covered" >    break;</span>
-<span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  return prevSibling?.type === "JSXExpressionContainer" &amp;&amp; prevSibling.expression.type === "JSXEmptyExpression" &amp;&amp; hasNodeIgnoreComment(prevSibling.expression);</span>
-<span class="cstat-no" title="statement not covered" >}</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >// src/language-js/utilities/is-ignored.js</span>
-<span class="cstat-no" title="statement not covered" >function isIgnored(path) {</span>
-<span class="cstat-no" title="statement not covered" >  return hasNodeIgnoreComment(path.node) || hasJsxIgnoreComment(path);</span>
-<span class="cstat-no" title="statement not covered" >}</span>
-<span class="cstat-no" title="statement not covered" >var is_ignored_default = isIgnored;</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >// src/utilities/unexpected-node-error.js</span>
 <span class="cstat-no" title="statement not covered" >var UnexpectedNodeError = class extends Error {</span>
@@ -74231,6 +74267,7 @@
 <span class="cstat-no" title="statement not covered" >  } = path;</span>
 <span class="cstat-no" title="statement not covered" >  const parts = [];</span>
 <span class="cstat-no" title="statement not covered" >  const isFlowTypeAnnotation = node.type === "ObjectTypeAnnotation";</span>
+<span class="cstat-no" title="statement not covered" >  const isFlowMappedTypeAnnotation = isFlowMappedType(path);</span>
 <span class="cstat-no" title="statement not covered" >  const isFlowRecordDeclaration = node.type === "RecordDeclarationBody";</span>
 <span class="cstat-no" title="statement not covered" >  const isObjectType2 = !isClassBody(path);</span>
 <span class="cstat-no" title="statement not covered" >  const separator = isObjectType2 ? line : hardline;</span>
@@ -74250,7 +74287,11 @@
 <span class="cstat-no" title="statement not covered" >      const {</span>
 <span class="cstat-no" title="statement not covered" >        parent</span>
 <span class="cstat-no" title="statement not covered" >      } = path;</span>
-<span class="cstat-no" title="statement not covered" >      if (parent.inexact || !isLast) {</span>
+<span class="cstat-no" title="statement not covered" >      if (isFlowMappedTypeAnnotation) {</span>
+<span class="cstat-no" title="statement not covered" >        if (options2.semi) {</span>
+<span class="cstat-no" title="statement not covered" >          parts.push(ifBreak(";"));</span>
+<span class="cstat-no" title="statement not covered" >        }</span>
+<span class="cstat-no" title="statement not covered" >      } else if (parent.inexact || !isLast) {</span>
 <span class="cstat-no" title="statement not covered" >        parts.push(",");</span>
 <span class="cstat-no" title="statement not covered" >      } else {</span>
 <span class="cstat-no" title="statement not covered" >        parts.push(printTrailingComma(options2));</span>
@@ -74324,6 +74365,13 @@
 <span class="cstat-no" title="statement not covered" >    return key === "body" &amp;&amp; (parent.type === "InterfaceDeclaration" || parent.type === "DeclareInterface" || parent.type === "DeclareClass");</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >  return node.type === "ClassBody" || node.type === "StructBody" || node.type === "TSInterfaceBody" || node.type === "RecordDeclarationBody";</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+<span class="cstat-no" title="statement not covered" >function isFlowMappedType(path) {</span>
+<span class="cstat-no" title="statement not covered" >  const {</span>
+<span class="cstat-no" title="statement not covered" >    node,</span>
+<span class="cstat-no" title="statement not covered" >    parent</span>
+<span class="cstat-no" title="statement not covered" >  } = path;</span>
+<span class="cstat-no" title="statement not covered" >  return node.type === "ObjectTypeAnnotation" &amp;&amp; parent.type !== "InterfaceTypeAnnotation" &amp;&amp; !node.exact &amp;&amp; !node.inexact &amp;&amp; node.properties.length === 1 &amp;&amp; node.properties[0].type === "ObjectTypeMappedTypeProperty" &amp;&amp; node.indexers.length === 0 &amp;&amp; node.callProperties.length === 0 &amp;&amp; node.internalSlots.length === 0;</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 <span class="cstat-no" title="statement not covered" >function printClassMemberSemicolon(path, options2) {</span>
 <span class="cstat-no" title="statement not covered" >  const {</span>
@@ -78343,7 +78391,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-21T00:32:51.163Z
+                at 2026-12-22T00:27:18.975Z
             </div>
         <script src="../prettify.js"></script>
         <script>
