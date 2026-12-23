@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">41.7% </span>
+                <span class="strong">41.69% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>13527/32437</span>
+                <span class='fraction'>13528/32442</span>
             </div>
         
             
@@ -37,16 +37,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">24.17% </span>
+                <span class="strong">24.16% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>535/2213</span>
+                <span class='fraction'>535/2214</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">41.7% </span>
+                <span class="strong">41.69% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>13527/32437</span>
+                <span class='fraction'>13528/32442</span>
             </div>
         
             
@@ -32499,7 +32499,12 @@
 <a name='L32434'></a><a href='#L32434'>32434</a>
 <a name='L32435'></a><a href='#L32435'>32435</a>
 <a name='L32436'></a><a href='#L32436'>32436</a>
-<a name='L32437'></a><a href='#L32437'>32437</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L32437'></a><a href='#L32437'>32437</a>
+<a name='L32438'></a><a href='#L32438'>32438</a>
+<a name='L32439'></a><a href='#L32439'>32439</a>
+<a name='L32440'></a><a href='#L32440'>32440</a>
+<a name='L32441'></a><a href='#L32441'>32441</a>
+<a name='L32442'></a><a href='#L32442'>32442</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -60227,6 +60232,9 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -60603,6 +60611,8 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">47x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -92651,23 +92661,26 @@
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    return node.parent.kind === SyntaxKind2.TypeQuery;</span>
   }
-<span class="fstat-no" title="function not covered" >  function isValidAssignmentTarget(node) {</span>
+<span class="fstat-no" title="function not covered" >  function unwrapAssignmentTarget(node) {</span>
 <span class="cstat-no" title="statement not covered" >    switch (node.kind) {</span>
-<span class="cstat-no" title="statement not covered" >      case SyntaxKind2.Identifier:</span>
-<span class="cstat-no" title="statement not covered" >        return true;</span>
-<span class="cstat-no" title="statement not covered" >      case SyntaxKind2.PropertyAccessExpression:</span>
-<span class="cstat-no" title="statement not covered" >      case SyntaxKind2.ElementAccessExpression:</span>
-<span class="cstat-no" title="statement not covered" >        if (node.flags &amp; NodeFlags.OptionalChain) {</span>
-<span class="cstat-no" title="statement not covered" >          return false;</span>
-<span class="cstat-no" title="statement not covered" >        }</span>
-<span class="cstat-no" title="statement not covered" >        return true;</span>
 <span class="cstat-no" title="statement not covered" >      case SyntaxKind2.ParenthesizedExpression:</span>
 <span class="cstat-no" title="statement not covered" >      case SyntaxKind2.TypeAssertionExpression:</span>
 <span class="cstat-no" title="statement not covered" >      case SyntaxKind2.AsExpression:</span>
 <span class="cstat-no" title="statement not covered" >      case SyntaxKind2.SatisfiesExpression:</span>
-<span class="cstat-no" title="statement not covered" >      case SyntaxKind2.ExpressionWithTypeArguments:</span>
 <span class="cstat-no" title="statement not covered" >      case SyntaxKind2.NonNullExpression:</span>
-<span class="cstat-no" title="statement not covered" >        return isValidAssignmentTarget(node.expression);</span>
+<span class="cstat-no" title="statement not covered" >        return unwrapAssignmentTarget(node.expression);</span>
+<span class="cstat-no" title="statement not covered" >      default:</span>
+<span class="cstat-no" title="statement not covered" >        return node;</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="fstat-no" title="function not covered" >  function isValidAssignmentTarget(node) {</span>
+<span class="cstat-no" title="statement not covered" >    const target = unwrapAssignmentTarget(node);</span>
+<span class="cstat-no" title="statement not covered" >    switch (target.kind) {</span>
+<span class="cstat-no" title="statement not covered" >      case SyntaxKind2.Identifier:</span>
+<span class="cstat-no" title="statement not covered" >        return true;</span>
+<span class="cstat-no" title="statement not covered" >      case SyntaxKind2.PropertyAccessExpression:</span>
+<span class="cstat-no" title="statement not covered" >      case SyntaxKind2.ElementAccessExpression:</span>
+<span class="cstat-no" title="statement not covered" >        return !(target.flags &amp; NodeFlags.OptionalChain);</span>
 <span class="cstat-no" title="statement not covered" >      default:</span>
 <span class="cstat-no" title="statement not covered" >        return false;</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
@@ -93039,7 +93052,9 @@
 <span class="cstat-no" title="statement not covered" >        }</span>
 <span class="cstat-no" title="statement not covered" >        break;</span>
 <span class="branch-0 cbranch-no" title="branch not covered" >      case SyntaxKind4.BinaryExpression:</span>
-<span class="cstat-no" title="statement not covered" >        if (node.operatorToken.kind !== SyntaxKind4.InKeyword &amp;&amp; node.left.kind === SyntaxKind4.PrivateIdentifier) {</span>
+<span class="cstat-no" title="statement not covered" >        if ((0, isAssignmentOperator2)(node.operatorToken) &amp;&amp; (0, unwrapAssignmentTarget)(node.left).kind === SyntaxKind4.ExpressionWithTypeArguments) {</span>
+<span class="cstat-no" title="statement not covered" >          throw (0, createError)(node.left, "The left-hand side of an assignment expression must be a variable or a property access.");</span>
+<span class="cstat-no" title="statement not covered" >        } else if (node.operatorToken.kind !== SyntaxKind4.InKeyword &amp;&amp; node.left.kind === SyntaxKind4.PrivateIdentifier) {</span>
 <span class="cstat-no" title="statement not covered" >          throw (0, createError)(node.left, "Private identifiers cannot appear on the right-hand-side of an 'in' expression.");</span>
 <span class="cstat-no" title="statement not covered" >        } else if (node.right.kind === SyntaxKind4.PrivateIdentifier) {</span>
 <span class="cstat-no" title="statement not covered" >          throw (0, createError)(node.right, "Private identifiers are only allowed on the left-hand-side of an 'in' expression.");</span>
@@ -97378,7 +97393,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-22T00:27:18.975Z
+                at 2026-12-23T00:27:23.349Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
