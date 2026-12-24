@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">59.47% </span>
+                <span class="strong">59.46% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>8034/13509</span>
+                <span class='fraction'>8034/13511</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">50.57% </span>
+                <span class="strong">50.54% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>1545/3055</span>
+                <span class='fraction'>1544/3055</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">59.47% </span>
+                <span class="strong">59.46% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>8034/13509</span>
+                <span class='fraction'>8034/13511</span>
             </div>
         
             
@@ -13571,7 +13571,9 @@
 <a name='L13506'></a><a href='#L13506'>13506</a>
 <a name='L13507'></a><a href='#L13507'>13507</a>
 <a name='L13508'></a><a href='#L13508'>13508</a>
-<a name='L13509'></a><a href='#L13509'>13509</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L13509'></a><a href='#L13509'>13509</a>
+<a name='L13510'></a><a href='#L13510'>13510</a>
+<a name='L13511'></a><a href='#L13511'>13511</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -22823,6 +22825,8 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -22899,12 +22903,12 @@
 <span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">8x</span>
 <span class="cline-any cline-yes">8x</span>
@@ -36307,9 +36311,9 @@
     } = path;
     const parts = [];
     const isFlowTypeAnnotation = node.type === "ObjectTypeAnnotation";
-    const isFlowMappedTypeAnnotation = isFlowMappedType(path);
     const isFlowRecordDeclaration = node.type === "RecordDeclarationBody";
     const isObjectType2 = !isClassBody(path);
+    const shouldUseSemicolon = isObjectType2 &amp;&amp; isFlowTypeAnnotation &amp;&amp; (isFlowMappedType(path) || options2.parser === "flow" &amp;&amp; (node.separator === "semicolon" || !options2.semi <span class="branch-0 cbranch-no" title="branch not covered" >&amp;&amp; node.separator !== "comma")</span>);
     const separator = isObjectType2 ? line : hardline;
     const hasDanglingComments = hasComment(node, CommentCheckFlags.Dangling);
     const [openingBrace, closingBrace] = isFlowTypeAnnotation &amp;&amp; node.exact <span class="branch-0 cbranch-no" title="branch not covered" >? ["{|", "|}"] </span>: "{}";
@@ -36327,8 +36331,10 @@
         const {
           parent
         } = path;
-        if (isFlowMappedTypeAnnotation) <span class="branch-0 cbranch-no" title="branch not covered" >{</span>
-<span class="cstat-no" title="statement not covered" >          if (options2.semi) {</span>
+        if (shouldUseSemicolon) <span class="branch-0 cbranch-no" title="branch not covered" >{</span>
+<span class="cstat-no" title="statement not covered" >          if (parent.inexact || !isLast) {</span>
+<span class="cstat-no" title="statement not covered" >            parts.push(options2.semi ? ";" : ifBreak("", ";"));</span>
+<span class="cstat-no" title="statement not covered" >          } else if (options2.semi) {</span>
 <span class="cstat-no" title="statement not covered" >            parts.push(ifBreak(";"));</span>
 <span class="cstat-no" title="statement not covered" >          }</span>
         } else if (parent.inexact || !isLast) {
@@ -40594,7 +40600,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-23T00:27:23.349Z
+                at 2026-12-24T00:26:55.044Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
