@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">49.8% </span>
+                <span class="strong">49.78% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>4474/8983</span>
+                <span class='fraction'>4478/8995</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">55.46% </span>
+                <span class="strong">55.47% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>695/1253</span>
+                <span class='fraction'>699/1260</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">43.44% </span>
+                <span class="strong">43.36% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>232/534</span>
+                <span class='fraction'>232/535</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">49.8% </span>
+                <span class="strong">49.78% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>4474/8983</span>
+                <span class='fraction'>4478/8995</span>
             </div>
         
             
@@ -9045,7 +9045,19 @@
 <a name='L8980'></a><a href='#L8980'>8980</a>
 <a name='L8981'></a><a href='#L8981'>8981</a>
 <a name='L8982'></a><a href='#L8982'>8982</a>
-<a name='L8983'></a><a href='#L8983'>8983</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L8983'></a><a href='#L8983'>8983</a>
+<a name='L8984'></a><a href='#L8984'>8984</a>
+<a name='L8985'></a><a href='#L8985'>8985</a>
+<a name='L8986'></a><a href='#L8986'>8986</a>
+<a name='L8987'></a><a href='#L8987'>8987</a>
+<a name='L8988'></a><a href='#L8988'>8988</a>
+<a name='L8989'></a><a href='#L8989'>8989</a>
+<a name='L8990'></a><a href='#L8990'>8990</a>
+<a name='L8991'></a><a href='#L8991'>8991</a>
+<a name='L8992'></a><a href='#L8992'>8992</a>
+<a name='L8993'></a><a href='#L8993'>8993</a>
+<a name='L8994'></a><a href='#L8994'>8994</a>
+<a name='L8995'></a><a href='#L8995'>8995</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -16981,6 +16993,7 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">125x</span>
 <span class="cline-any cline-yes">125x</span>
 <span class="cline-any cline-yes">125x</span>
@@ -17977,6 +17990,17 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -25952,12 +25976,13 @@ ${text}`;
 <span class="cstat-no" title="statement not covered" >  }</span>
 &nbsp;
   // node_modules/yaml-unist-parser/dist/factories/root.mjs
-  function createRoot(position, children, comments) {
+  function createRoot(position, children, comments, errors) {
     return {
       type: "root",
       position,
       children,
-      comments
+      comments,
+      errors
     };
   }
 &nbsp;
@@ -26955,16 +26980,27 @@ ${text}`;
     });
     const parsedDocuments = [];
     const cstTokens = [...parser.parse(text)];
+    const throwOnParseErrors = (options2 === null || options2 === void 0 <span class="branch-0 cbranch-no" title="branch not covered" >? void 0 </span>: options2.throwOnParseErrors) ?? true;
+    const errors = [];
     for (const parsedDocument of composer.compose(cstTokens, true, text.length)) {
-      const { errors } = parsedDocument;
-      if (errors.length &gt; 0) <span class="branch-0 cbranch-no" title="branch not covered" >throw new YAMLSyntaxError(context, errors[0]);</span>
+      for (const error of parsedDocument.errors) <span class="branch-0 cbranch-no" title="branch not covered" >{</span>
+<span class="cstat-no" title="statement not covered" >        const syntaxError = new YAMLSyntaxError(context, error);</span>
+<span class="cstat-no" title="statement not covered" >        if (throwOnParseErrors) throw syntaxError;</span>
+<span class="cstat-no" title="statement not covered" >        errors.push(syntaxError);</span>
+<span class="cstat-no" title="statement not covered" >      }</span>
       parsedDocuments.push(parsedDocument);
     }
-    const documents = transformDocuments(parsedDocuments, cstTokens, context);
+    const execute = throwOnParseErrors ? (function_) =&gt; function_() <span class="branch-0 cbranch-no" title="branch not covered" >: <span class="fstat-no" title="function not covered" >(function_) =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      try {</span>
+<span class="cstat-no" title="statement not covered" >        return function_();</span>
+<span class="cstat-no" title="statement not covered" >      } catch {</span>
+<span class="cstat-no" title="statement not covered" >      }</span>
+    };
+    const documents = execute(() =&gt; transformDocuments(parsedDocuments, cstTokens, context)) <span class="branch-0 cbranch-no" title="branch not covered" >?? [];</span>
     const comments = context.comments.sort((commentA, commentB) =&gt; commentA.position.start.offset - commentB.position.end.offset);
-    const root = createRoot(context.transformRange([0, text.length]), documents, comments);
-    attachComments(root);
-    updatePositions(root);
+    const root = createRoot(context.transformRange([0, text.length]), documents, comments, errors);
+    execute(() =&gt; attachComments(root));
+    execute(() =&gt; updatePositions(root));
     return root;
   }
 &nbsp;
@@ -27016,7 +27052,7 @@ ${text}`;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-26T00:27:23.289Z
+                at 2026-12-27T00:29:36.975Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

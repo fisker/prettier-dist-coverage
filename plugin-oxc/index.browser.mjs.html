@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/26118</span>
+                <span class='fraction'>0/26125</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/26118</span>
+                <span class='fraction'>0/26125</span>
             </div>
         
             
@@ -26181,7 +26181,21 @@
 <a name='L26116'></a><a href='#L26116'>26116</a>
 <a name='L26117'></a><a href='#L26117'>26117</a>
 <a name='L26118'></a><a href='#L26118'>26118</a>
-<a name='L26119'></a><a href='#L26119'>26119</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<a name='L26119'></a><a href='#L26119'>26119</a>
+<a name='L26120'></a><a href='#L26120'>26120</a>
+<a name='L26121'></a><a href='#L26121'>26121</a>
+<a name='L26122'></a><a href='#L26122'>26122</a>
+<a name='L26123'></a><a href='#L26123'>26123</a>
+<a name='L26124'></a><a href='#L26124'>26124</a>
+<a name='L26125'></a><a href='#L26125'>26125</a>
+<a name='L26126'></a><a href='#L26126'>26126</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -75080,7 +75094,7 @@
 <span class="cstat-no" title="statement not covered" >  const children = node[property];</span>
 <span class="cstat-no" title="statement not covered" >  const shouldBreak = shouldBreakAfterOpeningBrace2(path, children, options2);</span>
 <span class="cstat-no" title="statement not covered" >  let separatorParts = [];</span>
-<span class="cstat-no" title="statement not covered" >  const parts = path.map(({</span>
+<span class="cstat-no" title="statement not covered" >  const parts = children ? path.map(({</span>
 <span class="cstat-no" title="statement not covered" >    node: node2</span>
 <span class="cstat-no" title="statement not covered" >  }) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    const result = [...separatorParts, print3()];</span>
@@ -75089,7 +75103,7 @@
 <span class="cstat-no" title="statement not covered" >      separatorParts.push(hardline);</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" >    return result;</span>
-<span class="cstat-no" title="statement not covered" >  }, property);</span>
+<span class="cstat-no" title="statement not covered" >  }, property) : [];</span>
 <span class="cstat-no" title="statement not covered" >  const hasUnknownMembers = node.type === "EnumBody" &amp;&amp; node.hasUnknownMembers;</span>
 <span class="cstat-no" title="statement not covered" >  if (hasUnknownMembers) {</span>
 <span class="cstat-no" title="statement not covered" >    let printed;</span>
@@ -75108,8 +75122,8 @@
 <span class="cstat-no" title="statement not covered" >    parts.push([...separatorParts, ...printed]);</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >  const canHaveTrailingSeparator = !(hasUnknownMembers || method_at_default(</span>
-<span class="cstat-no" title="statement not covered" >    /* OPTIONAL_OBJECT: false */</span>
-<span class="cstat-no" title="statement not covered" >    0,</span>
+<span class="cstat-no" title="statement not covered" >    /* OPTIONAL_OBJECT: true */</span>
+<span class="cstat-no" title="statement not covered" >    1,</span>
 <span class="cstat-no" title="statement not covered" >    children,</span>
 <span class="cstat-no" title="statement not covered" >    -1</span>
 <span class="cstat-no" title="statement not covered" >  )?.type === "RestElement");</span>
@@ -75147,7 +75161,7 @@
 <span class="cstat-no" title="statement not covered" >function shouldBreakAfterOpeningBrace({</span>
 <span class="cstat-no" title="statement not covered" >  node</span>
 <span class="cstat-no" title="statement not covered" >}, children, options2) {</span>
-<span class="cstat-no" title="statement not covered" >  return options2.objectWrap === "preserve" &amp;&amp; children.length &gt; 0 &amp;&amp; hasNewLineAfterOpeningBrace(node, children[0], options2);</span>
+<span class="cstat-no" title="statement not covered" >  return options2.objectWrap === "preserve" &amp;&amp; is_non_empty_array_default(children) &amp;&amp; hasNewLineAfterOpeningBrace(node, children[0], options2);</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 <span class="cstat-no" title="statement not covered" >function printObjectExpression(path, options2, print3) {</span>
 <span class="cstat-no" title="statement not covered" >  return printObjectLike(path, options2, print3, {</span>
@@ -75173,7 +75187,7 @@
 <span class="cstat-no" title="statement not covered" >  const {</span>
 <span class="cstat-no" title="statement not covered" >    attributes</span>
 <span class="cstat-no" title="statement not covered" >  } = node;</span>
-<span class="cstat-no" title="statement not covered" >  if (attributes.length !== 1) {</span>
+<span class="cstat-no" title="statement not covered" >  if (attributes?.length !== 1) {</span>
 <span class="cstat-no" title="statement not covered" >    return false;</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >  const [attribute] = attributes;</span>
@@ -76688,17 +76702,24 @@
 <span class="cstat-no" title="statement not covered" >    return node.kind === "global" ? "" : node.kind;</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >}</span>
-<span class="cstat-no" title="statement not covered" >function shouldPrintModuleAttributes(node) {</span>
+<span class="cstat-no" title="statement not covered" >function shouldPrintModuleAttributes(node, options2) {</span>
 <span class="cstat-no" title="statement not covered" >  if (node.type !== "TSModuleDeclaration") {</span>
 <span class="cstat-no" title="statement not covered" >    return false;</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
-<span class="cstat-no" title="statement not covered" >  return Array.isArray(node.attributes);</span>
+<span class="cstat-no" title="statement not covered" >  if (options2.parser === "oxc-ts") {</span>
+<span class="cstat-no" title="statement not covered" >    return Array.isArray(node.attributes);</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  const text = stripComments(options2).slice(</span>
+<span class="cstat-no" title="statement not covered" >    locEnd(node.id),</span>
+<span class="cstat-no" title="statement not covered" >    node.body ? locStart(node.body) : locEnd(node)</span>
+<span class="cstat-no" title="statement not covered" >  );</span>
+<span class="cstat-no" title="statement not covered" >  return text.trimStart().startsWith("with");</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 <span class="cstat-no" title="statement not covered" >function printModuleDeclaration(path, options2, print3) {</span>
 <span class="cstat-no" title="statement not covered" >  const { node } = path;</span>
 <span class="cstat-no" title="statement not covered" >  const kind = printModuleDeclarationKind(node);</span>
 <span class="cstat-no" title="statement not covered" >  const parts = [printDeclareToken(path), kind ? `${kind} ` : "", print3("id")];</span>
-<span class="cstat-no" title="statement not covered" >  if (shouldPrintModuleAttributes(node)) {</span>
+<span class="cstat-no" title="statement not covered" >  if (shouldPrintModuleAttributes(node, options2)) {</span>
 <span class="cstat-no" title="statement not covered" >    parts.push(" with ", printModuleAttributes(path, options2, print3));</span>
 <span class="cstat-no" title="statement not covered" >  }</span>
 <span class="cstat-no" title="statement not covered" >  if (node.body) {</span>
@@ -78424,7 +78445,7 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-26T00:27:23.289Z
+                at 2026-12-27T00:29:36.975Z
             </div>
         <script src="../prettify.js"></script>
         <script>
